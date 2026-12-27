@@ -1,7 +1,7 @@
 // Asosiy: ekran, yorugʻlik, materiallar, porlash
 import * as T from 'three';
 export {T};export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mx=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-let sd=12345;export const seed=s=>sd=s,R=(a=1,b)=>{sd=(sd*16807)%2147483647;const r=(sd-1)/2147483646;return b===undefined?r*a:a+r*(b-a)};
+let sd=12345;export const seed=s=>sd=s,rs=()=>sd,R=(a=1,b)=>{sd=(sd*16807)%2147483647;const r=(sd-1)/2147483646;return b===undefined?r*a:a+r*(b-a)};
 export const ren=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:false,powerPreference:'high-performance'});ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.info.autoReset=false;
 export const scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.12,1600);scene.fog=new T.Fog(0xffffff,1,2);
 export const U={t:{value:0},sun:{value:V(-.55,.62,.6).normalize()},fogC:{value:new T.Color()},fogS:{value:new T.Color()},fogD:{value:.0032},rim:{value:new T.Color()},hero:{value:V()},iz:{value:[...Array(8)].map(()=>new T.Vector4(0,-99,0,0))},night:{value:0},wind:{value:1},leafT:{value:new T.Color()},water:{value:0}};
