@@ -12,6 +12,7 @@ const segD=(x,z,L)=>{let b=1e9;for(let i=0;i+1<L.length;i++){const [ax,az]=L[i],
 export const yolD=(x,z)=>{let b=1e9;for(const [L,w] of YOL)b=Math.min(b,segD(x,z,L)-w);return Math.min(b,Math.hypot(x,z-3)-13.6)};
 export const SHOLI=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)SHOLI.push({x0:-76-(c+1)*17+1,x1:-76-c*17-1,z0:-20+r*21+1,z1:-20+(r+1)*21-1,y:1.75+c*.85});
 export const TEPA={x:0,z:-116,y:15,r:21}; // ibodatxona tepaligi
+export const HOVLI=14.86; // ibodatxona hovlisi balandligi
 export const ZINA={z0:-56,z1:-95,w:2.6};
 export const TEG={z:-30,x:0};TEG.x=riverX(TEG.z)-6; // tegirmon gʻildiragi
 export function H0(x,z){const r=Math.hypot(x,z),fl=ss(84,150,r);
@@ -21,6 +22,8 @@ export function H0(x,z){const r=Math.hypot(x,z),fl=ss(84,150,r);
  for(const s of SHOLI){const dx=Math.max(s.x0-x,0,x-s.x1),dz=Math.max(s.z0-z,0,z-s.z1),d=Math.hypot(dx,dz);if(d<7){const e=d===0?Math.min(x-s.x0,s.x1-x,z-s.z0,s.z1-z):0;h=mx(h,d===0?s.y-.32*ss(0,.5,e)+.12:s.y+.12,d===0?1:ss(7,1.2,d))}}
  const lk=Math.hypot((x-44)*.8,z-196);h=mx(h,-3.4,ss(56,38,lk));h=mx(h,1.0,ss(78,58,lk)*(1-ss(56,38,lk)));
  const rx=riverX(z),dv=Math.abs(x-rx)/Math.sqrt(1+(.27*Math.cos(z*.021+.7)+.28*Math.cos(z*.047+2))**2);const w=7+1.4*Math.sin(z*.05);h=mx(-2.1-.5*fb(x*.1,z*.1),h,ss(w-2.6,w+4.2,dv));if(dv<46&&h>3)h=mx(3+(h-3)*.12,h,ss(14,46,dv));
+ // ibodatxona hovlisi: tep-tekis, chetlari yumshoq qiyalik
+ {const dx=Math.max(Math.abs(x)-13,0),dz=z>-96?(z+96)*2.6:Math.max(-134-z,0),d=Math.hypot(dx,dz);if(d<18)h=mx(h,HOVLI,ss(18,0,d))}
  // zina ostidagi yer: zina bilan bir tekis, yonlari tabiiy qiyalik
  if(Math.abs(x)<12&&z<ZINA.z0+5&&z>ZINA.z1-4){const t=cl((ZINA.z0-z)/(ZINA.z0-ZINA.z1)),y=mx(1.9,TEPA.y,t),k=ss(10,3.9,Math.abs(x))*ss(ZINA.z1-4,ZINA.z1-1,z)*ss(ZINA.z0+5,ZINA.z0+1,z);h=mx(h,y-.14,k)}
  // tegirmon arigʻi: gʻildirak daryo suvida aylanadi
