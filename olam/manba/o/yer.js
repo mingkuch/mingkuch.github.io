@@ -68,9 +68,9 @@ export function yer(tx,MT){
  float hy=dot(yo,vec3(.33));c=mix(c,yo*vec3(1.08,1.02,.98)*mix(.6,1.,g.a),smoothstep(.3,.62,m.g+(hy-.4)*.55));
  float ql=.5,qs=smoothstep(.19,.36,sl+(dl-.42)*.25)*(1.-m.g);
  if(qs>.002){vec3 w=pow(abs(n),vec3(5.));w/=w.x+w.y+w.z;float r1=0.,r2=0.;const float A=.21,B=.031;vec3 b1=vec3(0.),b2=vec3(0.);
-  if(w.x>.015){vec3 t=textureGrad(qT,P.zy*A,dX.zy*A,dY.zy*A).rgb,u=textureGrad(qT,P.zy*B,dX.zy*B,dY.zy*B).rgb;r1+=w.x*t.r;r2+=w.x*u.r;b1+=w.x*vec3(0.,t.b-.5,t.g-.5);b2+=w.x*vec3(0.,u.b-.5,u.g-.5);}
-  if(w.z>.015){vec3 t=textureGrad(qT,P.xy*A+.37,dX.xy*A,dY.xy*A).rgb,u=textureGrad(qT,P.xy*B+.37,dX.xy*B,dY.xy*B).rgb;r1+=w.z*t.r;r2+=w.z*u.r;b1+=w.z*vec3(t.g-.5,t.b-.5,0.);b2+=w.z*vec3(u.g-.5,u.b-.5,0.);}
-  if(w.y>.015){vec3 t=textureGrad(qT,P.xz*A+.71,dX.xz*A,dY.xz*A).rgb,u=textureGrad(qT,P.xz*B+.71,dX.xz*B,dY.xz*B).rgb;r1+=w.y*t.r;r2+=w.y*u.r;b1+=w.y*vec3(t.g-.5,0.,t.b-.5);b2+=w.y*vec3(u.g-.5,0.,u.b-.5);}
+  if(w.x>.015){vec3 t=textureGrad(qT,P.zy*A,dX.zy*A,dY.zy*A).rgb,u=textureGrad(qT,P.zy*B,dX.zy*B,dY.zy*B).rgb;r1+=w.x*pow(t.r,2.2);r2+=w.x*pow(u.r,2.2);b1+=w.x*vec3(0.,t.b-.5,t.g-.5);b2+=w.x*vec3(0.,u.b-.5,u.g-.5);}
+  if(w.z>.015){vec3 t=textureGrad(qT,P.xy*A+.37,dX.xy*A,dY.xy*A).rgb,u=textureGrad(qT,P.xy*B+.37,dX.xy*B,dY.xy*B).rgb;r1+=w.z*pow(t.r,2.2);r2+=w.z*pow(u.r,2.2);b1+=w.z*vec3(t.g-.5,t.b-.5,0.);b2+=w.z*vec3(u.g-.5,u.b-.5,0.);}
+  if(w.y>.015){vec3 t=textureGrad(qT,P.xz*A+.71,dX.xz*A,dY.xz*A).rgb,u=textureGrad(qT,P.xz*B+.71,dX.xz*B,dY.xz*B).rgb;r1+=w.y*pow(t.r,2.2);r2+=w.y*pow(u.r,2.2);b1+=w.y*vec3(t.g-.5,0.,t.b-.5);b2+=w.y*vec3(u.g-.5,0.,u.b-.5);}
   ql=mix(r1*.55+r2*.45,r2,far*.8);gB=(b1*(1.-far*.85)*1.7+b2*1.9)*qs;
   vec3 q=mix(vec3(.15,.16,.25),vec3(.50,.50,.56),smoothstep(.08,.80,ql));q=mix(q,vec3(.66,.63,.60),smoothstep(.55,.95,ql)*.6);q*=mix(vec3(.93,.96,1.08),vec3(1.10,1.02,.90),smoothstep(.35,.65,r2+.12*sin(P.y*.55+r2*5.)));
   q=mix(q,g.rgb*(.55+.75*ql),smoothstep(.60,.80,n.y+(r1-.5)*.25)*.55);c=mix(c,q,qs);}
