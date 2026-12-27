@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><title>Mingkuch oʻyini</title>
-<meta name="claude:search" content="Mingkuch: 3D anime uslubidagi sehrgarlik jang oʻyini. Jasur ismli bola 12 bobda soyalarga qarshi jang qiladi, har boshliqni yengib yangi kuch ochadi, kristallga kuchaytiradi. Telefonda joystik va tugmalar bilan oʻynaladi. Anime action RPG, boss fight, magic powers game.">
+<meta name="claude:search" content="Mingkuch: 3D anime uslubidagi sehrgarlik jang oʻyini. Natsu ismli bola 12 bobda soyalarga qarshi jang qiladi, har boshliqni yengib yangi kuch ochadi, kristallga kuchaytiradi. Telefonda joystik va tugmalar bilan oʻynaladi. Anime action RPG, boss fight, magic powers game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="description" content="Bitta bola, oʻn ikki kuch. 3D anime uslubidagi bepul jang oʻyini.">
 <meta property="og:title" content="Mingkuch"><meta property="og:description" content="Bitta bola, oʻn ikki kuch. Hamma kuchlarni ocha olasanmi?"><meta property="og:type" content="website"><meta property="og:image" content="https://mingkuch.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@ h1,h2,.big{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-h
 #cut b{position:absolute;left:0;right:0;top:calc(20% + clamp(150px,34vh,330px) - 14px);text-align:center;font-size:clamp(28px,9vw,64px);transform:rotate(-7deg);color:#fff;text-shadow:0 4px 0 #1b1440,3px 0 0 #1b1440,-3px 0 0 #1b1440,0 -3px 0 #1b1440,0 0 26px var(--c)}#cut.go b{animation:cn .95s cubic-bezier(.1,.9,.2,1) both}@keyframes cn{0%{transform:rotate(-7deg) translateX(-110%)}24%{transform:rotate(-7deg) translateX(0)}100%{transform:rotate(-7deg) translateX(3%)}}
 #title h1{font-size:clamp(46px,14.5vw,92px);color:#fff;text-shadow:0 4px 0 #1b1440,3px 0 0 #1b1440,-3px 0 0 #1b1440,0 -3px 0 #1b1440;transform:rotate(-3deg);transform-origin:left}
 #title p{margin:12px 0 0;max-width:19em;font-weight:600;font-size:17px;text-shadow:0 1px 6px #1b1440,0 0 2px #1b1440}
-#title .m{display:grid;gap:10px;max-width:380px;width:100%}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#title .m{display:grid;gap:10px;max-width:380px;width:100%}a.btn{display:block;text-align:center;text-decoration:none}.od small{display:block;font-size:12.5px;font-weight:600;opacity:.9;margin-top:2px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .panel{background:#1b1440f2}.top{display:flex;align-items:center;gap:12px;padding:14px 16px;flex:none}.top h2{font-size:24px;flex:1}
 .ic{width:46px;height:46px;display:grid;place-items:center;background:#ffffff24;border-radius:50%;flex:none}.ic svg{width:22px;height:22px}
 .cr{display:inline-flex;align-items:center;gap:6px;font-weight:800}.cr::before{content:"";width:13px;height:18px;background:linear-gradient(120deg,#d8fbff 45%,#4fc3ff 46%);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%)}
@@ -62,13 +62,13 @@ h1,h2,.big{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-h
 </style></head><body>
 <canvas id="c"></canvas><div id="dm"></div>
 <div id="title" class="scr"><img class="ka" src="key.webp" alt=""><div><h1>Mingkuch</h1><p>Bitta bola. Oʻn ikki kuch. Har jangdan keyin yangisi uygʻonadi.</p></div>
-<div class="m"><button class="btn" id="play">Oʻynash</button><div class="row2"><button class="btn b2" id="toMap">Boblar</button><button class="btn b2" id="toPow">Kuchlar</button></div><button class="btn b3" id="snd">Ovoz: yoniq</button></div></div>
+<div class="m"><a class="btn od" href="olam/">🌸 Ochiq dunyo<small>Natsu qishlogʻi · yangi</small></a><button class="btn b2" id="play">Jang rejimi</button><div class="row2"><button class="btn b2" id="toMap">Boblar</button><button class="btn b2" id="toPow">Kuchlar</button></div><button class="btn b3" id="snd">Ovoz: yoniq</button></div></div>
 <div id="map" class="scr panel"><div class="top"><button class="ic back" aria-label="Orqaga"></button><h2>Boblar</h2><span class="cr" data-cr></span></div><div class="list" id="chs"></div></div>
 <div id="pow" class="scr panel"><div class="top"><button class="ic back" aria-label="Orqaga"></button><h2>Kuchlar</h2><span class="cr" data-cr></span></div><div class="list" id="pws"></div></div>
-<div id="hud" class="scr"><div id="joy"><div id="jb"><div id="jk"></div></div></div><div id="stat"><b>Jasur</b><div class="bar"><i id="hp"></i></div><span class="cr" data-cr></span></div><button class="ic" id="pau" aria-label="Toʻxtatish"></button><div id="boss"><b id="bn"></b><div class="bar"><i id="bh"></i></div></div><div id="acts"></div><div id="cut"><div class="cb"><img src="cut.webp" alt=""><i></i></div><b id="cutn" class="big"></b></div><div id="wave" class="big"></div><div id="name" class="big"></div></div>
+<div id="hud" class="scr"><div id="joy"><div id="jb"><div id="jk"></div></div></div><div id="stat"><b>Natsu</b><div class="bar"><i id="hp"></i></div><span class="cr" data-cr></span></div><button class="ic" id="pau" aria-label="Toʻxtatish"></button><div id="boss"><b id="bn"></b><div class="bar"><i id="bh"></i></div></div><div id="acts"></div><div id="cut"><div class="cb"><img src="cut.webp" alt=""><i></i></div><b id="cutn" class="big"></b></div><div id="wave" class="big"></div><div id="name" class="big"></div></div>
 <div id="story" class="scr"><div><b id="sw"></b><p id="st"></p><small>Davom etish uchun bosing</small></div></div>
 <div id="pause" class="scr dim"><div class="card"><h2>Pauza</h2><button class="btn" id="res">Davom etish</button><button class="btn b3" id="snd2">Ovoz: yoniq</button><button class="btn b2" id="quit">Jangdan chiqish</button></div></div>
 <div id="end" class="scr dim"><div class="card"><h2 id="eh"></h2><div id="newi"></div><p id="et"></p><p><span class="cr" id="ec"></span></p><button class="btn" id="e1"></button><button class="btn b2" id="e2">Kuchlarni kuchaytirish</button></div></div>
 <div id="load">Mingkuch yuklanmoqda…</div>
-<script src="three.min.js"></script><script src="data.js?v=2"></script><script src="world.js?v=2"></script><script src="game.js?v=2"></script>
+<script src="three.min.js"></script><script src="data.js?v=3"></script><script src="world.js?v=3"></script><script src="game.js?v=3"></script>
 </body></html>

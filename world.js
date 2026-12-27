@@ -78,7 +78,7 @@ const bones = {}; function bone(parent, key, list, mat, ink = .014) { const b = 
 function part(p, g, c, [x, y, z], s, r, ink = INKF) { const m = new T3.Mesh(g, typeof c === 'number' ? toon(c) : c); m.position.set(x, y, z); if (s) Array.isArray(s) ? m.scale.set(...s) : m.scale.setScalar(s); if (r) m.rotation.set(...r); m.castShadow = true; p.add(m); if (ink) m.add(new T3.Mesh(outGeo(g, m.scale), ink)); return m; }
 const outs = new Map(); function outGeo(g, s) { const k = g.uuid + [s.x, s.y, s.z].map(v => v.toFixed(2)); if (outs.has(k)) return outs.get(k); const o = g.clone(), n = o.attributes.normal, p = o.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * .03 / s.x, p.getY(i) + n.getY(i) * .03 / s.y, p.getZ(i) + n.getZ(i) * .03 / s.z); outs.set(k, o); return o; }
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t; };
-/* ---------- Jasur ---------- */
+/* ---------- Natsu ---------- */
 const HC = 0x2a3a88, jaw = g => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (y < 0) { const k = 1 - .56 * Math.pow(-y, 1.55); x *= k; z = z * (1 - .4 * Math.pow(-y, 1.7)) + .17 * y * y; } p.setXYZ(i, x, y * (y < 0 ? 1.12 : 1), z); } g.computeVertexNormals(); return g; };
 const headG = jaw(new T3.SphereGeometry(1, 28, 22)), faceGeo = jaw(new T3.SphereGeometry(1.014, 26, 20, Math.PI / 2 - .95, 1.9, .85, 1.75));
 const faceTex = canvas(768, 708, (x, w) => {
