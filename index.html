@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Mingkuch oʻyini</title>
+<meta name="claude:search" content="Mingkuch: 3D anime uslubidagi sehrgarlik jang oʻyini. Jasur ismli bola 12 bobda soyalarga qarshi jang qiladi, har boshliqni yengib yangi kuch ochadi, kristallga kuchaytiradi. Telefonda joystik va tugmalar bilan oʻynaladi. Anime action RPG, boss fight, magic powers game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Bitta bola, oʻn ikki kuch. 3D anime uslubidagi bepul jang oʻyini.">
+<meta property="og:title" content="Mingkuch"><meta property="og:description" content="Bitta bola, oʻn ikki kuch. Hamma kuchlarni ocha olasanmi?"><meta property="og:type" content="website"><meta property="og:image" content="https://mingkuch.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1440"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mingkuch"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff8ea;--night:#1b1440;--red:#ff4d3d;--sun:#ffd23e;--sky:#4fc3ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:600 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,.big{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}.scr.on{display:flex}
+.btn{min-height:54px;padding:12px 24px;background:var(--red);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-size:18px;font-weight:800}
+.btn.b2{background:#fff;color:#1b1440}.btn.b3{background:#ffffff2e}.btn:disabled{opacity:.45}.btn:active{transform:translateY(2px)}
+#title{justify-content:space-between;padding:34px 20px 26px;background:linear-gradient(#1b144000 55%,#1b1440d9)}
+#title h1{font-size:clamp(46px,14.5vw,92px);color:#fff;text-shadow:0 4px 0 #1b1440,3px 0 0 #1b1440,-3px 0 0 #1b1440,0 -3px 0 #1b1440;transform:rotate(-3deg);transform-origin:left}
+#title p{margin:12px 0 0;max-width:19em;font-weight:600;font-size:17px;text-shadow:0 1px 6px #1b1440,0 0 2px #1b1440}
+#title .m{display:grid;gap:10px;max-width:380px;width:100%}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:#1b1440f2}.top{display:flex;align-items:center;gap:12px;padding:14px 16px;flex:none}.top h2{font-size:24px;flex:1}
+.ic{width:46px;height:46px;display:grid;place-items:center;background:#ffffff24;border-radius:50%;flex:none}.ic svg{width:22px;height:22px}
+.cr{display:inline-flex;align-items:center;gap:6px;font-weight:800}.cr::before{content:"";width:13px;height:18px;background:linear-gradient(120deg,#d8fbff 45%,#4fc3ff 46%);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%)}
+.list{flex:1;overflow-y:auto;touch-action:pan-y;padding:2px 16px 28px;display:grid;gap:10px;align-content:start;width:100%;max-width:640px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.ch{position:relative;text-align:left;min-height:84px;padding:14px 16px;border-radius:6px;overflow:hidden;color:#fff;display:flex;align-items:center;gap:14px;text-shadow:0 1px 4px #0009}
+.ch b{display:block;font:400 19px/1.1 "Dela Gothic One",Rubik,sans-serif}.ch span{font-size:14px}.ch .n{font:400 34px/1 "Dela Gothic One",Rubik,sans-serif;width:48px;text-align:center}.ch.lock{filter:grayscale(1) brightness(.5)}
+.pw{display:grid;grid-template-columns:62px 1fr;gap:4px 14px;padding:14px;background:#ffffff14;border-radius:6px;align-items:start}.pw .g{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff}.pw .g svg{width:36px;height:36px}
+.pw b{font:400 18px/1.15 "Dela Gothic One",Rubik,sans-serif;display:block}.pw p{margin:4px 0 8px;font-size:15px;color:#d9d2f0}.pw .a{display:flex;gap:8px;flex-wrap:wrap}.pw .a button{min-height:44px;padding:8px 14px;background:#ffffff26;border-radius:4px;font-size:15px}.pw .a .on{background:var(--sun);color:#1b1440}.pw .a button:disabled{opacity:.45}.pw.lock{opacity:.55}
+.lv{display:flex;gap:4px;margin:0 0 8px}.lv i{width:22px;height:6px;background:#ffffff30}.lv i.f{background:var(--sun)}
+#hud{pointer-events:none}#hud>*{pointer-events:auto}
+#stat{position:absolute;left:14px;top:14px;width:min(52vw,250px);pointer-events:none}#stat b{font-size:15px;text-shadow:0 1px 3px #000}
+.bar{height:16px;background:#1b1440cc;border:2px solid #fff;transform:skewX(-18deg);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(#7dffa0 45%,#22c963 46%);transform-origin:left}
+#stat .cr{margin-top:6px;text-shadow:0 1px 3px #000}
+#pau{position:absolute;right:12px;top:12px;background:#1b1440b0}
+#boss{position:absolute;left:50%;top:92px;width:min(78vw,460px);transform:translateX(-50%);text-align:center;pointer-events:none;display:none}#boss b{font:400 18px/1.2 "Dela Gothic One",Rubik,sans-serif;text-shadow:0 2px 0 #1b1440,0 0 8px #000}#boss .bar i{background:linear-gradient(#ff9b6b 45%,#ff3b2f 46%)}
+#wave{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-4deg);font-size:clamp(26px,min(8.2vw,9vh),60px);text-align:center;white-space:pre-line;width:94%;pointer-events:none;opacity:0;text-shadow:0 4px 0 #1b1440,3px 0 0 #1b1440,-3px 0 0 #1b1440,0 -3px 0 #1b1440}
+#wave.go{animation:pop 1.5s both}@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(2)}14%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-42%,-50%) rotate(-4deg)}}
+#joy{position:absolute;left:0;bottom:0;width:48%;height:52%;touch-action:none}#jb{position:absolute;left:26px;bottom:44px;width:124px;height:124px;border-radius:50%;background:#1b144055;border:3px solid #ffffffb0;pointer-events:none}#jk{position:absolute;left:32px;top:32px;width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid #1b1440}
+#acts{position:absolute;right:0;bottom:0;width:230px;height:290px;pointer-events:none}#acts button{position:absolute;pointer-events:auto;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;touch-action:none;overflow:hidden;color:#fff}#acts svg{width:56%;height:56%;pointer-events:none;position:relative}
+#atk{right:22px;bottom:34px;width:92px;height:92px;background:var(--red)}#dod{right:128px;bottom:22px;width:58px;height:58px;background:#2f6bff}
+.sk{width:62px;height:62px}.sk .cd{position:absolute;inset:0;background:#120c30cc;transform-origin:bottom;transform:scaleY(0)}.sk.rdy{box-shadow:0 0 0 3px #1b1440,0 0 16px 3px currentColor}.sk:empty{display:none}
+#acts button:active{transform:scale(.92)}
+#name{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%) rotate(-4deg);pointer-events:none;opacity:0;font-size:clamp(24px,7.5vw,48px);text-align:center;width:94%;text-shadow:0 3px 0 #1b1440,2px 0 0 #1b1440,-2px 0 0 #1b1440,0 -2px 0 #1b1440}#name.go{animation:nm .9s both}@keyframes nm{0%{opacity:0;transform:translate(-90%,-50%) rotate(-4deg)}18%,70%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg)}100%{opacity:0;transform:translate(-20%,-50%) rotate(-4deg)}}
+#ov{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}#dm{position:fixed;inset:0;pointer-events:none;overflow:hidden}#dm span{position:absolute;left:0;top:0;font:800 20px Rubik,sans-serif;text-shadow:0 2px 0 #1b1440,0 0 3px #1b1440}
+.card{margin:auto;width:min(92vw,430px);max-height:94%;overflow:auto;touch-action:pan-y;padding:26px 22px;background:#2a1f66;border:3px solid #fff;border-radius:8px;display:grid;gap:14px;text-align:center}.card h2{font-size:30px}.card p{margin:0;font-size:17px}
+.dim{background:#120c30a8}#newi{width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-items:center;border:5px solid #fff;animation:gl 1.2s infinite alternate}#newi svg{width:78px;height:78px}@keyframes gl{to{transform:scale(1.07)}}
+#story{justify-content:flex-end;padding:18px}#story div{width:100%;max-width:620px;margin:0 auto;background:#fff;color:#1b1440;border-radius:8px;padding:18px 20px;border:4px solid #1b1440}#story b{font:400 18px "Dela Gothic One",Rubik,sans-serif;color:#c2281c}#story p{margin:6px 0 10px;font-size:18px;min-height:78px}#story small{font-size:14px;color:#5a5380}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#1b1440;text-align:center;font-size:18px}
+@media(max-height:560px){#boss{top:14px;left:auto;right:76px;transform:none;width:40vw}#name{font-size:28px}#stat{width:34vw}#jb{bottom:20px}#acts{transform:scale(.86);transform-origin:bottom right}#title{padding:16px 24px}#title h1{font-size:52px}#title .m{gap:8px}}
+@media(prefers-reduced-motion:reduce){#newi{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas><div id="ov"></div><div id="dm"></div>
+<div id="title" class="scr"><div><h1>Mingkuch</h1><p>Bitta bola. Oʻn ikki kuch. Har jangdan keyin yangisi uygʻonadi.</p></div>
+<div class="m"><button class="btn" id="play">Oʻynash</button><div class="row2"><button class="btn b2" id="toMap">Boblar</button><button class="btn b2" id="toPow">Kuchlar</button></div><button class="btn b3" id="snd">Ovoz: yoniq</button></div></div>
+<div id="map" class="scr panel"><div class="top"><button class="ic back" aria-label="Orqaga"></button><h2>Boblar</h2><span class="cr" data-cr></span></div><div class="list" id="chs"></div></div>
+<div id="pow" class="scr panel"><div class="top"><button class="ic back" aria-label="Orqaga"></button><h2>Kuchlar</h2><span class="cr" data-cr></span></div><div class="list" id="pws"></div></div>
+<div id="hud" class="scr"><div id="joy"><div id="jb"><div id="jk"></div></div></div><div id="stat"><b>Jasur</b><div class="bar"><i id="hp"></i></div><span class="cr" data-cr></span></div><button class="ic" id="pau" aria-label="Toʻxtatish"></button><div id="boss"><b id="bn"></b><div class="bar"><i id="bh"></i></div></div><div id="acts"></div><div id="wave" class="big"></div><div id="name" class="big"></div></div>
+<div id="story" class="scr"><div><b id="sw"></b><p id="st"></p><small>Davom etish uchun bosing</small></div></div>
+<div id="pause" class="scr dim"><div class="card"><h2>Pauza</h2><button class="btn" id="res">Davom etish</button><button class="btn b3" id="snd2">Ovoz: yoniq</button><button class="btn b2" id="quit">Jangdan chiqish</button></div></div>
+<div id="end" class="scr dim"><div class="card"><h2 id="eh"></h2><div id="newi"></div><p id="et"></p><p><span class="cr" id="ec"></span></p><button class="btn" id="e1"></button><button class="btn b2" id="e2">Kuchlarni kuchaytirish</button></div></div>
+<div id="load">Mingkuch yuklanmoqda…</div>
+<script src="three.min.js"></script><script src="data.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>
