@@ -6,7 +6,7 @@ let u,F; // uy, pol balandligi (mahalliy)
 const bur=(x,z,r,f)=>{const m=olM();qoyM(m.clone().multiply(new T.Matrix4().makeRotationY(r).setPosition(x,0,z)));f(r);qoyM(m)};
 const b=(k,x,y,z,w,h,d,c,o)=>box(k,x,F+y,z,w,h,d,c,o),cy=(k,x,y,z,r0,r1,h,c,o)=>cyl(k,x,F+y,z,r0,r1,h,c,o),lt=(k,x,y,z,p,c,n=12)=>lathe(k,x,F+y,z,p,c,n,.6);
 // toʻsiq va ustiga chiqish: joriy joyda [yarim en, yarim boʻy], balandlik
-const tq=(r,w,d,h,x=0,z=0)=>{const p=V(x,0,z).applyMatrix4(olM()),a=u.a+r;QT.push([p.x,p.z,w,d,a,u.y+F+h,u.y+F-.2,1,0,h>1.2?3:0]);if(h>.25&&h<1.5)QM.push({x:p.x,z:p.z,w:w+.12,d:d+.12,a,tp:1,ich:1,y:()=>u.y+F+h})};
+const tq=(r,w,d,h,x=0,z=0)=>{const p=V(x,0,z).applyMatrix4(olM()),a=u.a+r;QT.push([p.x,p.z,w,d,a,u.y+F+h,u.y+F-.2,1,0,h>1.2?3:0]);const Yh=u.y+F+h;if(h>.25&&h<1.5)QM.push({x:p.x,z:p.z,w:w+.12,d:d+.12,a,tp:1,ich:1,y:()=>Yh})};
 /* --- jihozlar: old tomoni +z --- */
 const koza=(x,y,z,s,c)=>lt('rang',x,y,z,[[.09*s,0],[.17*s,.08*s],[.2*s,.2*s],[.15*s,.34*s],[.08*s,.4*s],[.1*s,.45*s],[.06*s,.45*s]],c);
 const piyola=(x,y,z,c,s=1)=>lt('rang',x,y,z,[[.022*s,0],[.03*s,.012*s],[.048*s,.05*s],[.044*s,.05*s],[.02*s,.018*s]],c,10);

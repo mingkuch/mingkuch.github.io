@@ -12,6 +12,8 @@ export const jb=(b,u,w)=>[b.x+u*b.c+w*b.s,b.z-u*b.s+w*b.c];export const jt=(b,x,
 /* --- suv va muz koʻllari: [u,w,radius,chuqurlik balandligi] --- */
 export const KOL={changal:{u:-33,w:-17,r:19,y:-2.6},tayga:{u:46,w:-34,r:17,y:-2.3},chol:{u:27,w:-23,r:11.5,y:-2.1},muz:{u:-40,w:-32,r:30,y:14.2}};
 for(const b of BIOM){const k=KOL[b.k];[k.x,k.z]=jb(b,k.u,k.w);b.kol=k}
+// sharshara: jar labi, suv tushadigan joy (koʻl markazidan), yarim eni, soy balandligi
+export const SHR={al:-.72,Rl:23.3,Rb:20.4,Rs:38.5,W:3.1,y:12.75};
 /* --- qishloqlar ichki yoʻllari (mahalliy) --- */
 export const IYOL={changal:[[[0,0],[-9,-8],[-16,-12.5]],[[0,0],[13,-9],[23,-17]],[[0,0],[-8,14],[-22,20]],[[0,0],[14,12],[25,16]],[[0,0],[2,-16],[4,-31]]],
  tayga:[[[0,0],[-14,-8],[-25,-12]],[[0,0],[13,-12],[26,-21],[34,-27]],[[0,0],[-13,13],[-24,20]],[[0,0],[15,11],[27,14]],[[0,0],[-2,-17],[-3,-31]]],
@@ -40,7 +42,7 @@ export const muzT=(x,z)=>{const b=BIOM[3],dv=Math.hypot(x-b.x,z-b.z),m=fb(x*.013
 const kolE=(b,h,x,z)=>{const k=b.kol,d=Math.hypot(x-k.x,z-k.z)+(fb(x*.09,z*.09,2)-.5)*5;return mx(h,k.y,ss(k.r+(b.k==='muz'?6:9),k.r-(b.k==='muz'?3:5),d))};
 const YER=[(x,z,b,dv)=>{const f=ss(40,86,dv),n=fb(x*.0145+11,z*.0145+3,5);let h=b.y+(fb(x*.05,z*.05,2)-.5)*.9+f*Math.max(-.9,(n-.42)*44);
   // sharshara jari: koʻlning orqasida
-  {const k=b.kol,X=x-k.x,Z=z-k.z,d=Math.hypot(X,Z),[u,w]=[X*b.c-Z*b.s,X*b.s+Z*b.c],al=Math.abs(Math.atan2(u,-w)+.72);if(d<64)h=mx(h,13.5+(fb(x*.06,z*.06,3)-.5)*5,ss(k.r+1.6,k.r+5.2,d)*ss(64,42,d)*ss(1.05,.72,al))}return kolE(b,h,x,z)},
+  {const k=b.kol,X=x-k.x,Z=z-k.z,d=Math.hypot(X,Z),[u,w]=[X*b.c-Z*b.s,X*b.s+Z*b.c],al=Math.abs(Math.atan2(u,-w)+.72);if(d<64)h=mx(h,13.5+(fb(x*.06,z*.06,3)-.5)*5,ss(k.r+1.6,k.r+5.2,d)*ss(64,42,d)*ss(1.05,.72,al));h=kolE(b,h,x,z);const a0=Math.atan2(u,-w)+.72;if(d>11&&d<48&&Math.abs(a0)<1){const nz=(fb(x*.33+7,z*.33,2)-.5),R=d*Math.cos(a0)+nz*1.3,s=Math.abs(d*Math.sin(a0)),s1=s+nz*3,y=SHR.y;h=mx(h,Math.max(h,mx(-2,y+.55+nz*1.2,ss(21.4,24.3,R))),ss(8.6,5.6,s1)*ss(21.2,22,R)*ss(46,38,d));h=mx(h,Math.min(h,-2.1),ss(7.6,5.8,s1)*ss(22.3,21.4,R)*ss(9,13,d));h=mx(h,y-.42,ss(4.4,3.2,s)*ss(23.0,23.7,R-nz*1.3)*ss(41,38,d))}return h}return kolE(b,h,x,z)},
  (x,z,b,dv)=>{const f=ss(40,90,dv),n=fb(x*.0108+50,z*.0108+80,5);let h=b.y+(fb(x*.05+4,z*.05,2)-.5)*1.1+f*Math.max(-4.2,(n-.44)*46);return kolE(b,h,x,z)},
  (x,z,b,dv)=>{const f=ss(36,76,dv),u=x*.86+z*.51+(fb(x*.011,z*.011+9,3)-.5)*46,w=-x*.51+z*.86;const t=((u/43)%1+1)%1,p=t<.70?ss(0,1,t/.70)*.5+t/.70*.5:ss(1,0,(t-.70)/.30);const amp=(2.2+6.2*fb(w*.012+7,u*.008,3));let h=b.y+(fb(x*.06,z*.06,2)-.5)*.5+f*(p*amp-1.1);const [m1,m2]=mesa(x,z);h=mx(h,Math.max(h,b.y+13.5+3.5*vn(x*.03,z*.03)),m1*f)+m2*f*(8+3*vn(x*.05,z*.05+7));return kolE(b,h,x,z)},
  (x,z,b,dv)=>{const f=ss(40,84,dv),n=fb(x*.0115+90,z*.0115+10,5);let h=b.y+(fb(x*.045,z*.045+3,2)-.5)*.8+f*Math.max(-3,(n-.44)*32);const [m1,m2]=muzT(x,z);h+=f*(m1*(8+2*vn(x*.04,z*.04))+m2*8);return kolE(b,h,x,z)}];

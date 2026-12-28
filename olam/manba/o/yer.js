@@ -84,7 +84,7 @@ export function yer(tx,MT){
   if(w.z>.015){vec3 t=textureGrad(qT,P.xy*A+.37,dX.xy*A,dY.xy*A).rgb,u=textureGrad(qT,P.xy*B+.37,dX.xy*B,dY.xy*B).rgb;r1+=w.z*pow(t.r,2.2);r2+=w.z*pow(u.r,2.2);b1+=w.z*vec3(t.g-.5,t.b-.5,0.);b2+=w.z*vec3(u.g-.5,u.b-.5,0.);}
   if(w.y>.015){vec3 t=textureGrad(qT,P.xz*A+.71,dX.xz*A,dY.xz*A).rgb,u=textureGrad(qT,P.xz*B+.71,dX.xz*B,dY.xz*B).rgb;r1+=w.y*pow(t.r,2.2);r2+=w.y*pow(u.r,2.2);b1+=w.y*vec3(t.g-.5,0.,t.b-.5);b2+=w.y*vec3(u.g-.5,0.,u.b-.5);}
   ql=mix(r1*.55+r2*.45,r2,far*.8);gB=(b1*(1.-far*.85)*1.7+b2*1.9)*qs;
-  vec3 q=mix(vec3(.15,.16,.25),vec3(.50,.50,.56),smoothstep(.08,.80,ql));q=mix(q,vec3(.66,.63,.60),smoothstep(.55,.95,ql)*.6);q*=mix(vec3(.93,.96,1.08),vec3(1.10,1.02,.90),smoothstep(.35,.65,r2+.12*sin(P.y*.55+r2*5.)));
+  vec3 q=mix(vec3(.205,.195,.205),vec3(.56,.54,.52),smoothstep(.08,.80,ql));q=mix(q,vec3(.66,.63,.60),smoothstep(.55,.95,ql)*.6);q*=mix(vec3(.95,.97,1.02),vec3(1.10,1.02,.90),smoothstep(.35,.65,r2+.12*sin(P.y*.55+r2*5.)));
   q=mix(q,g.rgb*(.55+.75*ql),smoothstep(.60,.80,n.y+(r1-.5)*.25)*.55);c=mix(c,q,qs);}
  float kt=.5;if(uz>60.){const float K=.0072;vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;vec3 a1=textureGrad(qT,P.zy*K+.13,dX.zy*K,dY.zy*K).rgb,a2=textureGrad(qT,P.xy*K+.41,dX.xy*K,dY.xy*K).rgb,a3=textureGrad(qT,P.xz*K+.77,dX.xz*K,dY.xz*K).rgb;kt=w.x*a1.r+w.z*a2.r+w.y*a3.r;float k=smoothstep(60.,150.,uz);
   gB+=(w.x*vec3(0.,a1.b-.5,a1.g-.5)+w.z*vec3(a2.g-.5,a2.b-.5,0.)+w.y*vec3(a3.g-.5,0.,a3.b-.5))*1.9*k*qs;c*=mix(vec3(1.),mix(vec3(.50,.54,.74),vec3(1.22,1.16,1.06),smoothstep(.30,.72,kt)),k*qs);

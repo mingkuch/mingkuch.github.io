@@ -1,6 +1,6 @@
 // Muzlik qishlogʻi: Oqmuz
 import {T,V,TAU,cl,mx,ss} from './core.js';import {H,boshjoy,soya} from './yer.js';import {BIOM,jb,jt} from './biom.js';
-import {box,cyl,lathe,pipe,surf,quad,chochin,joy,nom,lc,olM,qoyM,soyaAO,olov,qoshimcha,RANG as C,TOSIQ,MAYDON,QT,QM,CHIROQ} from './bino.js';import * as E0 from './elat0.js';
+import {yumshoq,box,cyl,lathe,pipe,surf,quad,chochin,joy,nom,lc,olM,qoyM,soyaAO,olov,qoshimcha,RANG as C,TOSIQ,MAYDON,QT,QM,CHIROQ} from './bino.js';import * as E0 from './elat0.js';
 import {ichi} from './elat_ich.js';
 const {r,YG,YT,YQ,ARQ,bur,dun,tos,sirt,xona,joyla,yerY,maydon,tomX,fonar,bayroq,parda,savat,uyJoy,ustun,markazga,otin,TUTUN}=E0;
 const QO=[[.93,.97,1.06],[.85,.92,1.05],[.98,1.0,1.06]],MUZ=[lc(0x8fcfff),lc(0xb4e2ff),lc(0x6fb8f4)],KO=lc(0x2f62b0),OQ=lc(0xf4f8ff),QI=lc(0xd2503c),SA=lc(0xe8c060),YO=[lc(0x8a6850),lc(0x7a5a46),lc(0x98745a)],KF=lc(0x7ac8ff);
@@ -24,9 +24,9 @@ function iglu(b,p,o={}){const R=o.R||4.1,H2=3.2,[u,w,al]=p,q=joyla(b,u,w,al,'igl
  box('rang',0,f-.03,(R*.71+zT)/2,rT*2,.05,zT-R*.71+.2,[.78,.86,1.0]);sirt(q,0,(R*.71+zT)/2,rT+.1,(zT-R*.71)/2+.15,f+.01);
  for(const e of[-1,1])QT.push((p=>[p.x,p.z,.2,(zT-R*.75)/2,q.A,q.Y+2.2,q.Y-2,0,0,1])(dun(e*(rT+.2),0,(R*.75+zT)/2)));const m=20;for(let i=0;i<m;i++){const a=(i+.5)/m*TAU;if(Math.cos(a)>0&&Math.abs(Math.sin(a))*R<rT+.35)continue;const p=dun(Math.sin(a)*(R+.0),0,Math.cos(a)*(R+.0));QT.push([p.x,p.z,R*Math.tan(Math.PI/m)+.02,.2,q.A+a,q.Y+1.25,q.Y-2,0,0,1])}
  sirt(q,0,0,R*.99,R*.99,(u,w)=>{const d=Math.hypot(u,w);return d>R*.985||w>R*.66&&Math.abs(u)<rT+.12?-99:dome(d)+.2},{tp:1,tom:1,pol:.6});sirt(q,0,(R*.64+zT)/2,rT+.3,(zT-R*.64)/2+.15,(u,w)=>Math.abs(u)>rT+.3?-99:yT+Math.sqrt(Math.max(.02,1-(u/(rT+.34))**2))*(rT+.34),{tp:1,tom:1,pol:.4});
- uy.kam=(x,y,z)=>{const d=Math.hypot(x-q.X,z-q.Z);return d>R-.7||y-q.Y>dome(d)-.45};
+ uy.chet=.7;uy.kam=(x,y,z)=>{const d=Math.hypot(x-q.X,z-q.Z);return d>R-.7||y-q.Y>dome(d)-.45};
  soyaAO(null);parda(0,yT+rT+.08,R-.35,1.7,2.0,o.par||[KO,OQ,KO],4,.30);for(const e of[-1,1])fonar(e*1.75,1.75,zT+.05,.62,e>0?KF:SA);for(const e of[-1,1]){cyl('yogoch',e*1.75,1.15,zT-.22,.05,.05,2.6,YT,{n:6});box('yogoch',e*1.75,2.38,zT-.1,.06,.06,.5,YT)}
- sumalak(-rT*.9,yT+rT*.72,zT+.02,rT*.9,yT+rT*.72,zT+.02,5,.3);uyum(-R-.1,0,-1.2,1.3,1.9,.75);uyum(R*.8,0,-R*.72,1.8,1.2,.65,QO[2]);uyum(-R*.7,0,R*.8,1.0,.9,.5,QO[1]);
+ yumshoq(()=>{for(let i=0;i<9;i++){const a=Math.PI*(.16+.68*i/8),l=(.10+.16*Math.abs(Math.cos(a)))*r(.8,1.2);cyl('muzz',Math.cos(a)*rT*1.06,yT+Math.sin(a)*rT*1.06-l/2+.03,zT+.02,.004,.03+.05*l,l,MUZ[i%3],{n:5,cap:false})}});uyum(-R-.1,0,-1.2,1.3,1.9,.75);uyum(R*.8,0,-R*.72,1.8,1.2,.65,QO[2]);uyum(-R*.7,0,R*.8,1.0,.9,.5,QO[1]);
  // tepadagi bayroq
  cyl('yogoch',0,4.9,0,.04,.035,1.8,YT,{n:6});quad('bayroq',V(0,5.75,0),V(.95,5.6,.05),V(.95,5.15,.08),V(0,5.15,0),o.b1||KO,[[0,0],[1,.3],[1,1],[0,1]]);
  ichi(uy);return{q,uy}}

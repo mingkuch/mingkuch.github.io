@@ -50,8 +50,8 @@ const totem=(q,x,z,a)=>bur(x,z,a,()=>{const y=yerY(q,0,0)-.2,yz=(Y,c,k)=>{cyl('y
 function minora(b,u,w,al){const q=joyla(b,u,w,al,'minora'),H1=5.4,s=1.7;maydon(q,4.4,4.4);for(const g of[-1,1])for(const e of[-1,1]){const yy=yerY(q,g*s,e*s);cyl('yogoch',g*(s-.15),(H1+2.5+yy)/2-.2,e*(s-.15),.17,.13,H1+2.7-yy,LOG[1],{n:9});tos(q,g*(s-.15),e*(s-.15),.18,0,-1,H1+2.4)}
  for(const y of[1.5,3.3])tort(s*2-.3,s*2-.3,(i,L)=>{if(i===0&&y<2)return;const a=Math.atan2(1.7,L);for(const g of[-1,1])cyl('yogoch',0,y+.6,g*.04,.06,.06,Math.hypot(L,1.7),YG,{rz:Math.PI/2+g*a,n:6})});
  for(let k=0;k<11;k++)box('yogoch',0,H1-.05,-s-.3+(k+.5)*(s*2+.6)/11,s*2+.6,.1,(s*2+.6)/11*.96,[YG,lc(0xb98654)][k%2],{t:.5});sirt(q,0,0,s+.3,s+.3,H1,{tp:1,pol:.25});
- narvon(q,0,s+.3,s+.3+4.9,1.25,H1,yerY(q,0,s+5.2)-.02,YG);for(const g of[-1,1])pipe('yogoch',[V(g*.66,H1+.9,s+.3),V(g*.66,yerY(q,0,s+5.2)+.9,s+5.2)],.045,YG,6);for(const g of[-1,1])for(const t of[.02,.35,.68,.98])cyl('yogoch',g*.66,mx(H1,yerY(q,0,s+5.2),t)+.4,s+.3+4.9*t,.045,.045,1.0,YG,{n:6});
- const z=s+.18;arqon(q,[[.75,z,H1],[z,z,H1],[z,-z,H1],[-z,-z,H1],[-z,z,H1],[-.75,z,H1]],1.0,{c:LOG[1]});
+ narvon(q,0,s+.3,s+.3+6.6,1.55,H1,yerY(q,0,s+6.9)-.02,YG);
+ const z=s+.18;arqon(q,[[.85,z,H1],[z,z,H1],[z,-z,H1],[-z,-z,H1],[-z,z,H1],[-.85,z,H1]],1.0,{c:LOG[1]});
  shingil(q,{hx:s+.7,hz:s+.8,h:1.7,y0:H1+2.35,n:5,rang:(i,j)=>(i+j*2)%5===0?MOX[i%3]:SH0[(i*3+j)%4]});for(const g of[-1,1])for(let k=0;k<9;k++){const zz=-s-.4+(k+.5)*(2*s+.8)/9,hh=1.7*(1-Math.abs(zz)/(s+.8))-.1;box('yogoch',g*(s+.2),H1+2.4+hh/2,zz,.07,hh,.4,LOG[k%2],{v:true})}
  fonar(0,H1+2.0,0,.85,lc(0xf0a03a));const p=dun(0,0,0);bur(-.9,-.8,.6,()=>{lathe('yogoch',0,H1,0,[[.24,0],[.3,.2],[.29,.55],[.24,.72],[.22,.72],[0,.66]],YG,14,1)});return q}
 // xoda taxlami: ustiga chiqish mumkin
