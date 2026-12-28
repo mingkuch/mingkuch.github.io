@@ -5,18 +5,18 @@ vec3 orang(float h){vec3 a=vec3(.36,.02,.008),b=vec3(.98,.14,.015),c=vec3(1.42,.
 const QORISH={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor};
 const kv=()=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);return g};
 // tur: 0 alanga, 1 tutun, 2 uchqun, 3 yorugʻ chaqnash
-export class Alanga{constructor(n=700){this.n=n;this.i=0;const g=this.g=kv();const A=(k,s)=>{const a=new T.InstancedBufferAttribute(new Float32Array(n*s),s);a.setUsage(T.DynamicDrawUsage);g.setAttribute(k,a);return a};this.a=A('a',4);this.b=A('b',4);this.c=A('c',4);this.d=A('d',4);this.a.array.fill(-99);g.instanceCount=n;
+export class Alanga{constructor(n=700,rang=q=>q){this.n=n;this.i=0;const g=this.g=kv();const A=(k,s)=>{const a=new T.InstancedBufferAttribute(new Float32Array(n*s),s);a.setUsage(T.DynamicDrawUsage);g.setAttribute(k,a);return a};this.a=A('a',4);this.b=A('b',4);this.c=A('c',4);this.d=A('d',4);this.a.array.fill(-99);g.instanceCount=n;
  this.u={T:{value:0},kt:{value:1}};
  this.m=new T.Mesh(g,new T.ShaderMaterial({...QORISH,uniforms:this.u,vertexShader:`attribute vec4 a,b,c,d;uniform float T;varying vec2 q;varying vec4 s;varying float k;void main(){float t=T-a.w,l=b.w;k=t/l;if(t<0.||k>1.){gl_Position=vec4(2.,2.,2.,1.);return;}float dr=c.w;vec3 p=a.xyz+b.xyz*(1.-exp(-dr*t))/dr+vec3(0.,c.z*t*t,0.);float sz=mix(c.x,c.y,1.-(1.-k)*(1.-k));q=position.xy;s=d;vec4 v=viewMatrix*vec4(p,1.);
   vec2 o=position.xy;if(d.x>1.5&&d.x<2.5||d.x>3.5){vec3 vv=mat3(viewMatrix)*(b.xyz*exp(-dr*t)+vec3(0.,2.*c.z*t,0.));vec2 e=vv.xy;float L=length(e);e=L>.01?e/L:vec2(0.,1.);o=vec2(e.y,-e.x)*o.x+e*o.y*(1.+min(L*(d.x>3.5?.10:.22),d.x>3.5?1.2:4.));if(d.x<3.5)sz*=1.-k*.7;}else{float r=d.y*6.283+t*(d.z-.5)*2.2;o=mat2(cos(r),sin(r),-sin(r),cos(r))*o;}
   v.xy+=o*sz;gl_Position=projectionMatrix*v;}`,
- fragmentShader:NZ+`uniform float T,kt;varying vec2 q;varying vec4 s;varying float k;void main(){float r=length(q);if(r>1.)discard;vec4 o;
+ fragmentShader:rang(NZ+`uniform float T,kt;varying vec2 q;varying vec4 s;varying float k;void main(){float r=length(q);if(r>1.)discard;vec4 o;
   if(s.x>2.5){float g=pow(1.-r,2.2)*(1.-k);o=vec4(mix(vec3(1.5,.55,.12),vec3(1.9,1.3,.6),g)*g*s.w*.7,0.);}
   else if(s.x>1.5){float g=smoothstep(1.,.1,r)*(1.-k*k);o=vec4(mix(vec3(3.2,1.9,.6),vec3(2.2,.35,.05),k)*g*s.w,g*.3);}
   else if(s.x>.5){float n=on(q*1.7+s.y*37.)*.6+on(q*4.1+s.y*11.+k*1.5)*.4;float d=smoothstep(1.,.25,r+n*.55-.12);float a=d*s.w*smoothstep(0.,.12,k)*(1.-smoothstep(.45,1.,k));vec3 c=mix(vec3(.10,.075,.085),vec3(.26,.20,.21),n)*mix(1.,.55,s.z);c+=vec3(1.3,.32,.05)*(1.-smoothstep(0.,.28,k))*d*.8;o=vec4(c*a,a);}
   else if(s.x>3.5){float w=mix(1.,.20,smoothstep(-.55,1.,q.y)),n=on(vec2(q.x*1.6+s.y*31.,q.y*1.5-k*3.+s.z*9.));vec2 p=vec2(q.x/w+(n-.5)*.7*(q.y+1.)*.5,q.y);float f=1.-length(p)*1.03+(n-.5)*.45-k*k*.85,a=smoothstep(0.,.30,f);vec3 c=orang(cl01(f*1.05+.10-k*.25));o=vec4(c*a*s.w*kt,a*mix(.75,.55,k)*min(1.,s.w));}
   else{float n=on(q*1.9+vec2(s.y*31.,k*2.2))*.62+on(q*4.6+vec2(s.y*17.,-k*3.))*.38;float f=1.-r*1.02+(n-.5)*1.15-k*k*.95;float a=smoothstep(.0,.16,f);float h=cl01(f*.95+(n-.5)*.75+.20*(1.-k)-k*.30);vec3 c=orang(h);float e=smoothstep(.55,1.,k);c=mix(c,vec3(.13,.06,.05),e*.75*(1.-smoothstep(.3,.7,f)));o=vec4(c*a*s.w*kt,a*mix(.72,.92,k)*min(1.,s.w));}
-  if(max(o.a,max(o.r,o.g))<.004)discard;gl_FragColor=o;}`.replace('uniform float T,kt;','uniform float T,kt;float cl01(float x){return clamp(x,0.,1.);}')}));this.m.frustumCulled=false;this.m.renderOrder=8;scene.add(this.m)}
+  if(max(o.a,max(o.r,o.g))<.004)discard;gl_FragColor=o;}`.replace('uniform float T,kt;','uniform float T,kt;float cl01(float x){return clamp(x,0.,1.);}'))}));this.m.frustumCulled=false;this.m.renderOrder=8;scene.add(this.m)}
  // x,y,z, vx,vy,vz, oʻlcham0, oʻlcham1, umr, tur, kuch, koʻtarilish, ishqalanish, kechikish
  add(x,y,z,vx,vy,vz,s0,s1,l,tur=0,k=1,ko=.6,is=1.6,ke=0){const i=this.i;this.i=(i+1)%this.n;this.a.setXYZW(i,x,y,z,this.u.T.value+ke);this.b.setXYZW(i,vx,vy,vz,l);this.c.setXYZW(i,s0,s1,ko,is);this.d.setXYZW(i,tur,Math.random(),Math.random(),k);this.yz=1}
  tozala(){this.a.array.fill(-99);this.yz=1}
