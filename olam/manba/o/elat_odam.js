@@ -34,6 +34,30 @@ export const BOSH={
  // soqol va moʻylov
  soqol(c=0xf0ece4,uz=1){const A=lc(c);surf(K,(u,v)=>{const a=(u-.5)*2.75,w=Math.cos(a*.52);return V(Math.sin(a)*(.104-.052*v*v),mx(-.012-.050*w,-.118-.135*uz*w,v),-.022-Math.cos(a)*(.094-.012*v)-.018*Math.sin(v*Math.PI))},16,10,A,(u,v)=>[u,v],0,(u,v)=>.90+.16*Math.abs(Math.sin(u*34+v*3)));for(let i=0;i<9;i++){const a=(i-4)*.24,w=Math.cos(a*.6);pipe(K,[V(Math.sin(a)*.090,-.078,-.030-Math.cos(a)*.094),V(Math.sin(a)*.072,-.128-.05*uz*w,-.034-Math.cos(a)*.092),V(Math.sin(a)*.030,-.165-.125*uz*w,-.034-Math.cos(a)*.062)],t=>.021*(1-t*.78),och(A,i%2?1:.92),6)}BOSH.moy(c)},
  moy(c=0x2a2220){for(const g of[-1,1])pipe(K,[V(g*.004,-.047,-.128),V(g*.032,-.050,-.126),V(g*.060,-.066,-.108)],t=>.0125*(1-t*.62),lc(c),7)},
+ // keksa donishmand: orqaga taralgan oq soch, tugun, uzun qosh, moʻylov, oqar soqol, ajinlar
+ keksa(c=0xf2efe9){const A=lc(c),tol=(P,w,k,n=6)=>pipe(K,P,w,och(A,k),n);
+  // bosh terisi ustidagi soch asosi
+  const f=(u,v)=>{const a=(u-.5)*TAU,q=Math.cos(a)<-.35?mx(1.12,1.12,v):1,past=mx(1.02,1.72,ss(-.75,.35,Math.cos(a))),k=v*past;return V(Math.sin(a)*.150*Math.sin(Math.min(k,1.62))*q**0,.112+.150*Math.cos(k),Math.cos(a)*.158*Math.sin(Math.min(k,1.62))+.010)};
+  surf(K,f,44,16,A,(u,v)=>[u,v],0,(u,v)=>.80+.20*Math.abs(Math.sin(u*70+Math.sin(v*4)*2)));
+  // peshonadan tugunga taralgan tolalar
+  for(let i=0;i<26;i++){const a=Math.PI+(i-12.5)/12.5*2.5,s=Math.sin(a),z=Math.cos(a),y0=z<-.3?.172-.016*Math.abs(s):.118;tol([V(s*.146,y0,z*.153+.008),V(s*.128,y0+.055,z*.134+.018),V(s*.074,.262,z*.078+.040),V(s*.020,.290,.055+z*.018)],t=>.0125*(1-.42*t),.86+.20*((i*7)%5)/4)}
+  // tugun, bogʻich, toʻgʻnagʻich
+  el(0,.322,.060,.050,.044,.050,A,16,12,(u,v)=>.80+.24*Math.abs(Math.sin(u*22+v*9)));pipe(K,hal(.291,.032,.032,18,.057),.011,lc(0x7a1c20),7);pipe(K,[V(-.108,.330,.052),V(.108,.312,.066)],.0062,lc(0xe8b84a),7);for(const g of[-1,1])el(g*.112,g<0?.331:.311,g<0?.052:.066,.012,.012,.012,lc(0xe8b84a),8,6);
+  for(const g of[-1,1]){for(let i=0;i<2;i++)tol([V(g*.142,.115,-.050+i*.022),V(g*.152,.02,-.058+i*.02),V(g*.140,-.11,-.066+i*.012),V(g*.118,-.235-.03*i,-.074)],t=>.0135*(1-.7*t),.92+.08*i);
+   // qalin qosh, uchi osilgan
+   for(let i=0;i<5;i++){const h=i*.0042;tol([V(g*(.018+i*.003),.054+h,-.1275+i*.0012),V(g*.046,.068+h*1.2,-.1235),V(g*.078,.062+h,-.109),V(g*(.104+i*.002),.030-i*.006,-.098),V(g*(.116+i*.002),-.018-i*.010,-.094)],t=>.0072*(1-.72*t),.95+.05*(i%2),5)}
+   // moʻylov
+   for(let i=0;i<4;i++)tol([V(g*.004,-.044-i*.002,-.1295),V(g*(.030+i*.004),-.050+i*.002,-.1295),V(g*(.062+i*.004),-.082,-.122),V(g*(.074-i*.005),-.150-i*.02,-.124),V(g*(.060-i*.006),-.255-i*.03,-.130)],t=>.0098*(1-.72*t),.93+.05*(i%3),6);
+   // ajinlar
+   const Q=lc(0x9a6a50);pipe(K,[V(g*.024,-.012,-.1262),V(g*.046,-.021,-.1215),V(g*.070,-.014,-.1085)],.0013,Q,4);pipe(K,[V(g*.022,-.024,-.1275),V(g*.038,-.038,-.1240),V(g*.046,-.056,-.1185)],.0014,Q,4);for(let i=0;i<3;i++)pipe(K,[V(g*.098,.012-i*.011,-.0905),V(g*.112,.018-i*.017,-.0765)],.0012,Q,4)}
+  for(let i=0;i<2;i++)pipe(K,[-1,-.5,0,.5,1].map(q=>V(q*.052,.112+i*.016-.004*q*q,-.1290+i*.004+.013*q*q)),.0013,lc(0x9a6a50),4);},
+ keksaOrqa(c=0xf2efe9){const A=lc(c),tol=(P,w,k,n=6)=>pipe(K,P,w,och(A,k),n);
+  // yelkaga tushgan orqa soch
+  for(let i=0;i<15;i++){const a=(i-7)/7*1.25,s=Math.sin(a),z=Math.cos(a),L=.36-.05*Math.abs(i-7)/7+.02*((i*5)%3);tol([V(s*.140,.10,z*.150+.008),V(s*.150,-.02,z*.150+.012),V(s*.135+.01*Math.sin(i),-.15,z*.135+.030),V(s*.095,-.02-L,z*.100+.055)],t=>.0225*(1-.62*t),.80+.22*((i*3)%4)/3,7)}},
+ keksaSoqol(c=0xf2efe9){const A=lc(c),tol=(P,w,k,n=6)=>pipe(K,P,w,och(A,k),n);
+  // oqar soqol: jagʻdan boshlanib bir uchga yigʻiladi
+  surf(K,(u,v)=>{const a=(u-.5)*2.7;return V(Math.sin(a)*mx(.100,.026,v**.8),mx(-.040-.045*Math.cos(a*.6),-.315,v),-.026-Math.cos(a)*mx(.088,.060,v)-.030*Math.sin(v*Math.PI))},18,12,och(A,.80),(u,v)=>[u,v],0,(u,v)=>.84+.22*Math.abs(Math.sin(u*46+v*5)));
+  for(let i=0;i<23;i++){const q=(i-11)/11,a=q*1.38,s=Math.sin(a),z=-Math.cos(a),e=(i*7%5)/4,L=.40-.17*Math.abs(q)+.05*e;tol([V(s*.103,-.030-.062*Math.cos(a*.8),-.026+z*.095),V(s*.092,-.125,-.036+z*.092),V(s*.060+.010*Math.sin(i*2.1),-.125-L*.45,-.050+z*.076),V(s*.022+.012*Math.sin(i*1.7),-.125-L,-.066+z*.040+.012*Math.cos(i))],t=>.0165*(1-.80*t),.84+.20*e,6)}},
  // yonoqdagi boʻyoq chiziqlar
  boyoq(c=0xf6eed8){for(const g of[-1,1])for(let i=0;i<2;i++)pipe(K,[V(g*.058,-.030-i*.020,-.1225+i*.004),V(g*.086,-.024-i*.020,-.102+i*.004)],.0052,lc(c),5)}
 };
