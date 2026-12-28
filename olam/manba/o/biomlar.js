@@ -1,5 +1,5 @@
 // Biomlar: tozalash, ekish, muhit
-import {T,V,TAU,cl,mx,ss,U,scene,cam,mat,YALT} from './core.js';import {H,soya,boshjoy,uyD,fb,vn,riverX} from './yer.js';import {BIOM,wB,wC,yol2D,qaysi,jb,jt,mesa,muzT} from './biom.js';import {TARQ,BUTA,Tarq} from './qishloq.js';import {TOSIQ,QM,ustki} from './bino.js';import * as O from './osim.js';import {QATTIQ} from './toq.js';
+import {T,V,TAU,cl,mx,ss,U,scene,cam,mat,YALT} from './core.js';import {H,soya,boshjoy,uyD,fb,vn,riverX} from './yer.js';import {BIOM,wB,wC,yol2D,qaysi,jb,jt,mesa,muzT} from './biom.js';import {TARQ,BUTA,Tarq} from './qishloq.js';import {TOSIQ,QM,ustki} from './bino.js';import * as O from './osim.js';import {Hs} from './arena.js';import {QATTIQ} from './toq.js';
 import {qurElat,elatOch} from './elatlar.js';import {SHT} from './elat_changal.js';
 const {r,urug,lin}=O;
 export function qur(P){qurElat(P)}
@@ -17,9 +17,9 @@ export async function ek(G,tx,kut){urug(90210);
  // toʻsiqlar (uylar) yaqiniga ekilmaydi
  const TK=new Map();for(const t of [...TOSIQ,...boshjoy.map(q=>[q[0],q[1],q[2]/2,q[3]/2,q[4]||0]),...QM.map(m=>[m.x,m.z,m.w,m.d,m.a||0])]){if(Math.hypot(t[0],t[1])<230)continue;const R=t[3]?Math.hypot(t[2],t[3]):t[2];for(let i=Math.floor((t[0]-R-3)/8);i<=Math.floor((t[0]+R+3)/8);i++)for(let j=Math.floor((t[1]-R-3)/8);j<=Math.floor((t[1]+R+3)/8);j++){const k=i*4096+j;(TK.get(k)||TK.set(k,[]).get(k)).push(t)}}
  const tos=(x,z,d)=>{for(const t of TK.get(kz(x,z))||[]){const dx=x-t[0],dz=z-t[1];if(!t[3]){if(Math.hypot(dx,dz)<t[2]+d)return 0;continue}const c=Math.cos(t[4]),s=Math.sin(t[4]),u=Math.max(0,Math.abs(dx*c-dz*s)-t[2]),w=Math.max(0,Math.abs(dx*s+dz*c)-t[3]);if(Math.hypot(u,w)<d)return 0}return 1};
- const qiya=(x,z)=>{const y=H(x,z);return Math.hypot(H(x+1,z)-y,H(x,z+1)-y)};
+ const qiya=(x,z)=>{const y=Hs(x,z);return Math.hypot(Hs(x+1,z)-y,Hs(x,z+1)-y)};
  // i biomga n ta nuqta: d masofa, m yoʻldan, ic markazdan eng yaqin, f(x,z) ehtimol, sl qiyalik
- const sep=(i,n,{d=3,m=1.2,ic=44,R=190,f=null,sl=.85,y0=.5,u=1.2,sy=0},cb)=>{const b=BIOM[i];let k=0;for(let q=0;q<n*9&&k<n;q++){const a=r(TAU),e=Math.sqrt(r())*R,x=b.x+Math.cos(a)*e,z=b.z+Math.sin(a)*e;if(e<ic&&(e<13||!sy))continue;if(wC(i,x,z)<.62||f&&r()>f(x,z,e))continue;if(yol2D(x,z)<m||uyD(x,z)<u||!bosh(x,z,d)||!tos(x,z,u*.6))continue;const y=H(x,z);if(y<y0||qiya(x,z)>sl)continue;if(i===3&&Math.hypot(x-b.kol.x,z-b.kol.z)<b.kol.r+(m>1?5:2))continue;qoy(x,z,d);k++;cb(x,z,y,e)}return k};
+ const sep=(i,n,{d=3,m=1.2,ic=44,R=190,f=null,sl=.85,y0=.5,u=1.2,sy=0},cb)=>{const b=BIOM[i];let k=0;for(let q=0;q<n*9&&k<n;q++){const a=r(TAU),e=Math.sqrt(r())*R,x=b.x+Math.cos(a)*e,z=b.z+Math.sin(a)*e;if(e<ic&&(e<13||!sy))continue;if(wC(i,x,z)<.62||f&&r()>f(x,z,e))continue;if(yol2D(x,z)<m||uyD(x,z)<u||!bosh(x,z,d)||!tos(x,z,u*.6))continue;const y=Hs(x,z);if(y<y0||qiya(x,z)>sl)continue;if(i===3&&Math.hypot(x-b.kol.x,z-b.kol.z)<b.kol.r+(m>1?5:2))continue;qoy(x,z,d);k++;cb(x,z,y,e)}return k};
  const dar=(t,x,z,s,R0,o={})=>{const v=r(.9,1.1);t.add(x,z,s,{a:r(TAU),c:[v*r(.96,1.04),v,v*r(.94,1.04)],...o});if(R0){TOSIQ.push([x,z,R0*s,0,0,H(x,z)+12,-20]);soya.push([x,z,Math.min(7,(o.sh||3.6)*s),.42])}};
  // toshlar
  const tR=(i,m,n,s0,s1,o={})=>{const ts=[1,2,3,4,5].map(k=>bir(G['tosh'+k],m,k>2?260:170,2,1));sep(i,n,{d:.9,m:1.4,ic:16,sy:1,sl:1.3,...o},(x,z,y)=>{const s=mx(s0,s1,Math.pow(r(),2.6)),t=ts[r(5)|0];if(s>1.2&&(yol2D(x,z)<s*.8+.6||uyD(x,z)<s*.7||!tos(x,z,s*.75)))return;t.add(x,z,s,{a:r(TAU),sink:.12*s,tag:.55,tilt:r(-.18,.18)});ust(t,.55*s)});return ts};

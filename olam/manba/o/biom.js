@@ -50,15 +50,23 @@ const YER=[(x,z,b,dv)=>{const f=ss(40,86,dv),n=fb(x*.0145+11,z*.0145+3,5);let h=
 const H1=(x,z)=>{let h=H0(x,z);if(Math.hypot(x,z)<186)return h;for(let i=0;i<4;i++){const w=wH(i,x,z);if(w>0){const b=BIOM[i];h=mx(h,YER[i](x,z,b,Math.hypot(x-b.x,z-b.z)),w)}}return h};
 // yoʻl boʻylama kesimi: tik joylar kesiladi, dovon ochiladi
 let KES=0;const kesim=()=>{KES=1;for(const y of YOL2){if(y.ich)continue;const L=y.L,n=L.length,h=L.map(p=>H1(p[0],p[1])),r=L.map(p=>Math.hypot(p[0],p[1])),i=YOL2.indexOf(y),bi=BIOM.indexOf(y.b);let s=0,e=n-1;while(s<n-1&&r[s+1]<196)s++;e=s+1;while(e<n-1&&wH(bi,...L[e])<.93)e++;for(let k=s+1;k<e;k++)h[k]=mx(h[s],h[e],ss(0,1,(k-s)/(e-s))*.5+(k-s)/(e-s)*.5);for(let q=0;q<70;q++){const o=h.slice();for(let k=s+1;k<n-1;k++)h[k]=o[k-1]*.25+o[k]*.5+o[k+1]*.25}y.h=h;y.s=s;y.e=e}};
-export function HY(x,z){const r=Math.hypot(x,z);if(r<186)return H0(x,z);if(!KES)kesim();let h=H1(x,z);const [d,y,t]=yol2(x,z,1);if(y){const i=Math.min(y.L.length-2,t|0),g=mx(y.h[i],y.h[i+1],t-i),dv=Math.hypot(x-y.b.x,z-y.b.z),ich=ss(y.e-6,y.e+10,t),w1=mx(44,15,ich);if(d<w1){const j=(fb(x*.04+3,z*.04,3)-.5)*9*(1-ich);h=mx(mx(h,g+(fb(x*.2,z*.2,2)-.5)*.25,ss(186,212,r)*ss(26,44,dv)),h,ss(2.2+j*.3,w1+j,d))}}return h}
+function HE0(x,z){const r=Math.hypot(x,z);if(r<186)return H0(x,z);if(!KES)kesim();let h=H1(x,z);const [d,y,t]=yol2(x,z,1);if(y){const i=Math.min(y.L.length-2,t|0),g=mx(y.h[i],y.h[i+1],t-i),dv=Math.hypot(x-y.b.x,z-y.b.z),ich=ss(y.e-6,y.e+10,t),w1=mx(44,15,ich);if(d<w1){const j=(fb(x*.04+3,z*.04,3)-.5)*9*(1-ich);h=mx(mx(h,g+(fb(x*.2,z*.2,2)-.5)*.25,ss(186,212,r)*ss(26,44,dv)),h,ss(2.2+j*.3,w1+j,d))}}return h}
+/* --- jang maydonlari: yassi doira (markazi, balandligi) --- */
+export const MAYD=[{k:'ildiz',b:0,x:-554,z:20,y:3.7},{k:'bori',b:1,x:-435,z:-379,y:5.6},{k:'chayon',b:2,x:437,z:142,y:5.2},{k:'muz',b:3,x:312,z:-302,y:21.1}];
+for(const m of MAYD){const b=BIOM[m.b];m.a=Math.atan2(b.x-m.x,b.z-m.z)}
+export const MR=22,maydon=(x,z,r)=>{for(const m of MAYD){const d=Math.hypot(x-m.x,z-m.z);if(d<r)return m}return null};
+export const HE=HE0;
+export function HY(x,z){const m=maydon(x,z,52);if(!m)return HE0(x,z);const d=Math.hypot(x-m.x,z-m.z),n=(fb(x*.05+70,z*.05,3)-.5)*9,e=m.y+Math.max(0,d-27)*.05+(fb(x*.16,z*.16+5,2)-.5)*.7*ss(24.5,31,d);return mx(e,HE0(x,z),ss(29,48+n*.4,d+n))}
 /* --- yurish mumkin boʻlgan joy: eski olam, dovonlar va biomlar --- */
 export const zona=(x,z)=>{if(Math.hypot(x,z)<330)return 1;for(const b of BIOM)if(Math.hypot(x-b.x,z-b.z)<b.R+40)return 1;return yol2(x,z,1)[0]<44};
 /* --- rang (tekstura uchun): [rang, oʻt zichligi] --- */
 const lin=h=>[(h>>16)/255,(h>>8&255)/255,(h&255)/255],m3=(a,b,t)=>[mx(a[0],b[0],t),mx(a[1],b[1],t),mx(a[2],b[2],t)];
 const J=[0x3c9a34,0x7fd13e,0xc4ea55,0x2c7f45].map(lin),TY=[0x4e7d3e,0x86a548,0x7d6238,0x37604a].map(lin),CH=[0xeec583,0xf9e2ae,0xdca25c,0x9cb84a].map(lin),MZ=[0xdfeaf8,0xf8fbff,0xb8d4f0].map(lin);
+const MRANG={ildiz:[0x4a3a22,0x6d5a30],bori:[0x4a4a58,0x6c6a72],chayon:[0xc9965a,0xe6c083],muz:[0x9fc8ea,0xd6ecfb]};for(const k in MRANG)MRANG[k]=MRANG[k].map(lin);
 export const rang=(x,z,q,gr)=>{if(Math.hypot(x,z)<190)return[q,gr];const a=fb(x*.02+3,z*.02+8,3),b=fb(x*.075+30,z*.075,3);for(let i=0;i<4;i++){const w=wC(i,x,z);if(w<=0)continue;const B=BIOM[i],k=B.kol,dk=Math.hypot(x-k.x,z-k.z);let c,g;
   if(i===0){c=m3(m3(J[0],J[1],ss(.34,.62,a)),J[2],ss(.5,.72,a*.5+b*.5)*.7);c=m3(c,J[3],ss(.58,.76,b)*.4);g=1.45}
   else if(i===1){c=m3(m3(TY[0],TY[1],ss(.36,.64,a)),TY[3],ss(.52,.7,b)*.5);const n=ss(.52,.66,fb(x*.05+90,z*.05+4,3));c=m3(c,TY[2],n*.75);g=.95*(1-n*.7)}
   else if(i===2){c=m3(m3(CH[0],CH[1],ss(.35,.65,a)),CH[2],ss(.55,.75,b)*.45);const o=ss(k.r+9,k.r+1,dk);c=m3(c,CH[3],o*.85);g=o*.95}
   else{c=m3(m3(MZ[0],MZ[1],ss(.35,.65,a)),MZ[2],ss(.6,.8,b)*.4);g=0}
-  q=m3(q,c,w);gr=mx(gr,Math.min(1.6,g*(gr>0?1:0)),w)}return[q,gr]};
+  q=m3(q,c,w);gr=mx(gr,Math.min(1.6,g*(gr>0?1:0)),w)}
+ const M=maydon(x,z,34);if(M){const d=Math.hypot(x-M.x,z-M.z)+(fb(x*.22+9,z*.22,3)-.5)*7,k=ss(28.5,22.5,d),c=MRANG[M.k],t=fb(x*.16+20,z*.16+40,3);q=m3(q,m3(c[0],c[1],ss(.34,.66,t)),k*.94);gr=mx(gr,0,ss(29,24.5,d))}return[q,gr]};
