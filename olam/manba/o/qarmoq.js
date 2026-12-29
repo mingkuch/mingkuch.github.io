@@ -1,0 +1,32 @@
+// Qarmoq: egiladigan tayoq, ip, poʻkak, suvdagi halqalar va tutiladigan baliqlar
+import * as T from 'three';import{mat,U,scene}from'./core.js';import*as G from'./suvgeo.js';
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+export const Q_={L:2.35,on:0};
+const yig=()=>({P:[],C:[],I:[]}),lat=(g,L,n=10)=>{const o=g.P.length/3,m=L.length;for(let j=0;j<m;j++)for(let i=0;i<=n;i++){const a=i/n*TAU,[r,y,c]=L[j];g.P.push(Math.cos(a)*r,y,Math.sin(a)*r);g.C.push(...c)}for(let j=0;j<m-1;j++)for(let i=0;i<n;i++){const a=o+j*(n+1)+i,b=a+n+1;g.I.push(a,b,a+1,a+1,b,b+1)}};
+const mk=g=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(g.P,3));b.setAttribute('color',new T.Float32BufferAttribute(g.C,3));b.setIndex(g.I);b.computeVertexNormals();return b};
+let uE,ipA,ipB,ipS;
+export function qur(){if(Q_.g)return Q_;const L=Q_.L,g=yig(),YO=[.46,.24,.09],TO=[.22,.10,.04],QI=[1.3,.16,.08],OL=[1.5,1.05,.3];
+ // bambuk tayoq: boʻgʻimlari bor, uchiga qarab ingichkalashadi
+ const S=[[0,-.42,YO],[.022,-.42,YO],[.026,-.38,OL],[.026,-.34,OL],[.021,-.33,TO],[.023,-.10,TO],[.021,.10,TO],[.026,.11,QI],[.026,.17,QI],[.017,.18,YO]];for(let i=0;i<=26;i++){const t=i/26,b=i%5===0?1.28:1,r=(.017-.0125*t)*b;S.push([r,.19+(L-.19)*t,b>1?[.85,.62,.26]:[.72-.2*t,.46-.1*t,.17]])}S.push([0,L+.004,OL]);lat(g,S,9);
+ // gʻaltak (yogʻoch disk) — tayoqqa yopishgan
+ const o=g.P.length/3;lat(g,[[0,-.035,TO],[.062,-.035,TO],[.070,-.028,OL],[.070,-.020,OL],[.046,-.018,[1.2,1.2,1.15]],[.046,.018,[1.2,1.2,1.15]],[.070,.020,OL],[.070,.028,OL],[.062,.035,TO],[0,.035,TO]],16);for(let i=o;i<g.P.length/3;i++){const x=g.P[i*3],y=g.P[i*3+1],z=g.P[i*3+2];g.P[i*3]=y;g.P[i*3+1]=x+.02;g.P[i*3+2]=z-.07}
+ uE={value:V()};const m=new T.Mesh(mk(g),mat({vertexColors:true},{soft:1,rim:.35,key:'qarmoq',u:{uE},vp:'uniform vec3 uE;',vb:`{float e=clamp((position.y-.19)/${(L-.19).toFixed(3)},0.,1.);transformed+=uE*e*e;}`}));m.castShadow=true;m.frustumCulled=false;Q_.g=m;
+ // ip: kameraga qaragan yupqa tasma
+ const n=30,P=[],I=[];for(let i=0;i<=n;i++)P.push(i/n,-1,0,i/n,1,0);for(let i=0;i<n;i++){const a=i*2;I.push(a,a+2,a+1,a+1,a+2,a+3)}const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(P,3));b.setIndex(I);ipA={value:V()};ipB={value:V()};ipS={value:0};
+ Q_.ip=new T.Mesh(b,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{A:ipA,B:ipB,S:ipS,uN:U.night,uT:U.t},vertexShader:'uniform vec3 A,B;uniform float S,uT;vec3 f(float t){vec3 p=mix(A,B,t);p.y-=S*4.*t*(1.-t);p.x+=sin(t*3.1416)*sin(uT*1.7)*.05*S;return p;}void main(){float t=position.x;vec3 p=f(t),q=f(min(t+.02,1.02));vec3 s=normalize(cross(q-p,cameraPosition-p)+1e-5);p+=s*position.y*(.0022+.00075*length(p-cameraPosition));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uN;void main(){gl_FragColor=vec4(vec3(1.,1.,.96)*mix(1.,.45,uN),.82);\n#include <colorspace_fragment>\n}'}));Q_.ip.frustumCulled=false;Q_.ip.renderOrder=6;
+ // poʻkak
+ const p=yig();lat(p,[[0,-.12,TO],[.008,-.11,TO],[.010,-.05,TO],[.036,-.035,[1.5,1.5,1.45]],[.055,-.005,[1.5,1.5,1.45]],[.058,.010,[1.5,1.5,1.45]],[.058,.012,QI],[.050,.042,QI],[.022,.066,QI],[.009,.072,OL],[.008,.135,OL],[0,.14,OL]],14);Q_.po=new T.Mesh(mk(p),mat({vertexColors:true},{rim:.8,key:'pokak'}));Q_.po.castShadow=true;Q_.po.scale.setScalar(1.7);
+ // suv halqalari va nishon
+ const h=new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),M=(fs,dt)=>new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:!dt,uniforms:{k:{value:0},o:{value:0},uT:U.t,uN:U.night},vertexShader:'varying vec2 q;void main(){q=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:fs});
+ Q_.H=[0,1,2,3].map(()=>{const e=new T.Mesh(h,M('varying vec2 q;uniform float k,o,uN;void main(){float l=length(q),w=mix(.16,.05,k),a=smoothstep(w,0.,abs(l-(.12+.8*k)))+.5*smoothstep(w,0.,abs(l-(.05+.45*k)));gl_FragColor=vec4(vec3(1.05,1.12,1.18)*mix(1.,.5,uN),a*o*(1.-k)*.8);}'));e.visible=false;e.renderOrder=5;return{e,t:9}});
+ Q_.ni=new T.Mesh(h,M('varying vec2 q;uniform float k,uT;void main(){float l=length(q),a=atan(q.y,q.x),r=smoothstep(.10,.0,abs(l-.78))*(.35+.65*step(.0,sin(a*8.+uT*2.6)))+smoothstep(.13,.09,l)+.16*smoothstep(.8,.2,l);vec3 c=mix(vec3(1.4,.35,.25),vec3(.5,1.45,1.1),k);gl_FragColor=vec4(c,r*.9);}',1));Q_.ni.renderOrder=6;Q_.ni.visible=false;
+ scene.add(Q_.g,Q_.ip,Q_.po,Q_.ni,...Q_.H.map(q=>q.e));for(const k of['g','ip','po'])Q_[k].visible=false;Q_.B={};return Q_}
+// baliq modeli: bir turdan bitta; suzganda tanasi toʻlqinlanadi. rang: ustiga beriladigan tus, nur: oʻzidan yorugʻlik
+export function baliq(k,geo,rang,nur){qur();let e=Q_.B[k];if(e)return e;const g=G.baliq(geo),L=g.L,ph={value:0},v={value:1},sv={value:1};e=new T.Mesh(g,mat({vertexColors:true,side:T.DoubleSide,...(rang?{color:rang}:{})},{soft:1,rim:.22,key:'ovb'+k,u:{uPh:ph,uV:v,uS:sv},vp:'uniform float uPh,uV;',vb:`{float e=clamp(.5-position.z/${L.toFixed(3)},0.,1.4);transformed.x+=sin(uPh-e*3.4)*${(L*.17).toFixed(4)}*e*e*uV;}`,fp:'uniform float uS;',fe:`outgoingLight+=diffuseColor.rgb*${(nur||.10).toFixed(2)};outgoingLight=mix(outgoingLight,outgoingLight*vec3(.20,.46,.62)+vec3(.0,.035,.06),uS);`}));e.castShadow=true;e.frustumCulled=false;e.visible=false;e.L=L;e.ph=ph;e.v=v;e.sv=sv;scene.add(e);return Q_.B[k]=e}
+// h — tayoq yoʻnalishi, P — ushlagan joy, E — uchining egilishi (olam yoʻnalishida)
+const q0=new T.Quaternion(),q1=new T.Quaternion(),up=V(0,1,0);
+export function tayoq(P,h,E){qur();const g=Q_.g;g.visible=true;q0.setFromUnitVectors(up,h);g.position.copy(P);g.quaternion.copy(q0);uE.value.copy(E).applyQuaternion(q1.copy(q0).invert());return V().copy(P).addScaledVector(h,Q_.L).add(E)}
+export function ip(A,B,s){Q_.ip.visible=true;ipA.value.copy(A);ipB.value.copy(B);ipS.value=s}
+export function halqa(x,y,z,s=1,l=1.1){const q=Q_.H.reduce((a,b)=>a.t/(a.l||1)>b.t/(b.l||1)?a:b);q.t=0;q.l=l;q.s=s;q.e.position.set(x,y+.05,z);q.e.visible=true}
+export function upd(dt){if(!Q_.g)return;for(const q of Q_.H)if(q.e.visible){q.t+=dt;const k=q.t/q.l;if(k>=1){q.e.visible=false;q.t=9;continue}q.e.scale.setScalar(q.s*(.4+1.1*k));q.e.material.uniforms.k.value=k;q.e.material.uniforms.o.value=1}}
+export function yashir(){if(!Q_.g)return;for(const k of['g','ip','po','ni'])Q_[k].visible=false;for(const k in Q_.B)Q_.B[k].visible=false}

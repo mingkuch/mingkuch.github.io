@@ -15,7 +15,7 @@ function qosh(geo,mw,nom){const pa=geo.attributes.position;let P=pa.array;if(!P|
  const f=new Int32Array(n);for(let i=0;i<n;i++)f[i]=i;const top=i=>{while(f[i]!==i){f[i]=f[f[i]];i=f[i]}return i};for(let i=0;i<I.length;i+=3){const a=top(I[i]),b=top(I[i+1]);if(a!==b)f[b]=a;const c=top(I[i+2]),d=top(I[i]);if(c!==d)f[c]=d}
  const Q=new Float32Array(n*6);for(let i=0;i<n;i++){Q[i*6]=Q[i*6+1]=Q[i*6+2]=1e9;Q[i*6+3]=Q[i*6+4]=Q[i*6+5]=-1e9}for(let i=0;i<n;i++){const r=top(i)*6;for(let k=0;k<3;k++){const v=P[i*3+k];if(v<Q[r+k])Q[r+k]=v;if(v>Q[r+3+k])Q[r+3+k]=v}}
  const o=geo.userData.o,L=[];for(let i=0;i<I.length;i+=3){const a=I[i];if(o&&o[a]&0x8000)continue;const r=top(a)*6;if(Math.max(Q[r+3]-Q[r],Q[r+4]-Q[r+1],Q[r+5]-Q[r+2])<.17)continue;L.push(i/3)}
- if(L.length)SR.push({P,I,o,nom,L:Uint32Array.from(L)})}
+ if(L.length)SR.push({P,I,o,nom,hol:geo.userData.hol,L:Uint32Array.from(L)})}
 const kat=v=>{const i=Math.floor(v/K)+NK;return i<0?0:i>2*NK-1?2*NK-1:i};
 export function qur(scene,MTR,TARQ){const t0=performance.now(),nm=new Map(Object.entries(MTR).map(([k,m])=>[m,k]));
  scene.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh)return;const k=nm.get(m.material);if(!k||YUMSH.has(k)||m.userData.yum)return;for(let q=m;q;q=q.parent)if(q.isBone||q.userData.yum)return;m.updateWorldMatrix(true,false);qosh(m.geometry,m.matrixWorld,k)});
@@ -32,7 +32,7 @@ let soat=0;const JON=[];function ochNus(e){const p=e.g.attributes.position,Q=e.g
 let ax,ay,az,bx,by,bz,cx,cy,cz,ks=null,ko=0;
 // (x,z) atrofidagi r doira va y0..y1 oraligʻiga tegishi mumkin boʻlgan uchburchaklar
 function har(x,z,r,y0,y1,f){if(!ST)return;const W=2*NK,i0=kat(x-r),i1=kat(x+r),j0=kat(z-r),j1=kat(z+r),a0=Math.floor(y0*50),a1=Math.ceil(y1*50);
- for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i*W+j;for(let q=ST[k],e=ST[k+1];q<e;q++){if(YR[q*2]>a1||YR[q*2+1]<a0)continue;const v=RF[q],s=SR[v/1048576|0],t=(v%1048576)*3,P=s.P,I=s.I,a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;ax=P[a];bx=P[b];cx=P[c];if(ax<x-r&&bx<x-r&&cx<x-r||ax>x+r&&bx>x+r&&cx>x+r)continue;az=P[a+2];bz=P[b+2];cz=P[c+2];if(az<z-r&&bz<z-r&&cz<z-r||az>z+r&&bz>z+r&&cz>z+r)continue;ay=P[a+1];by=P[b+1];cy=P[c+1];ks=s;ko=I[t];f()}}
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i*W+j;for(let q=ST[k],e=ST[k+1];q<e;q++){if(YR[q*2]>a1||YR[q*2+1]<a0)continue;const v=RF[q],s=SR[v/1048576|0];if(s.hol&&s.hol.oc)continue;const t=(v%1048576)*3,P=s.P,I=s.I,a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;ax=P[a];bx=P[b];cx=P[c];if(ax<x-r&&bx<x-r&&cx<x-r||ax>x+r&&bx>x+r&&cx>x+r)continue;az=P[a+2];bz=P[b+2];cz=P[c+2];if(az<z-r&&bz<z-r&&cz<z-r||az>z+r&&bz>z+r&&cz>z+r)continue;ay=P[a+1];by=P[b+1];cy=P[c+1];ks=s;ko=I[t];f()}}
  const L=TB.get(Math.floor(x/8)*4096+Math.floor(z/8));if(L){soat++;for(const e of L){const dx=x-e.x,dz=z-e.z;if(dx*dx+dz*dz>(e.r+r)*(e.r+r)||e.it.yoq)continue;e.t=soat;if(!e.W)ochNus(e);const Q=e.W;ks=TSH;for(let o=0;o<Q.length;o+=11){if(Q[o+9]>y1||Q[o+10]<y0)continue;ax=Q[o];bx=Q[o+3];cx=Q[o+6];if(ax<x-r&&bx<x-r&&cx<x-r||ax>x+r&&bx>x+r&&cx>x+r)continue;az=Q[o+2];bz=Q[o+5];cz=Q[o+8];if(az<z-r&&bz<z-r&&cz<z-r||az>z+r&&bz>z+r&&cz>z+r)continue;ay=Q[o+1];by=Q[o+4];cy=Q[o+7];f()}}}}
 const TSH={nom:'tosh',o:null};
 // eng yaqin nuqta (yuqoridan qaraganda), uchburchakning y0..y1 orasidagi qismi boʻyicha
