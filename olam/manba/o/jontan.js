@@ -33,9 +33,11 @@ const NQ={
  teri:`{float a=on(vB*vec3(7.,16.,7.)),b=on(vB*vec3(24.,34.,24.)),k=on(vB*3.);c*=.74+.26*k+.22*a;c*=1.-.22*smoothstep(.55,.75,b)*nq;sil=.4*a;}`,
  // silliq, yaltiroq (tyulen, qurbaqa, pingvin)
  sil:`{float a=on(vB*5.),b=on(vB*17.);c*=.86+.20*a+.10*b;sil=.7+.3*b;}`,
+ // devcha: teri (nq 1), mato/jun (.5), yogʻoch/temir/shox (.1)
+ dev:`{float sk=smoothstep(.70,.92,nq),hd=1.-smoothstep(.18,.28,nq),mt=(1.-sk)*(1.-hd),yq=smoothstep(20.,8.,uz);float a=on(vB*9.),b=on(vB*30.),w=on(vec3(vB.x*44.,vB.y*8.,vB.z*44.));c*=mix(1.,.86+.18*a+.12*(b-.5)*yq+.05,sk);c*=mix(1.,.76+.48*mix(.5,w,yq),mt);c*=mix(1.,.86+.28*mix(.5,on(vec3(vB.x*34.,vB.y*34.,vB.z*5.)),yq),hd);sil=sk*(.30+.45*b)+hd*.6+mt*.12;}`,
  // xitin (chayon), toshbaqa kosasi
  kos:`{float a=on(vB*7.),b=on(vB*19.);c*=.72+.40*a+.18*b;sil=.5+.5*b;}`};
-const YL={jun:['(.03+.08*sil)',18],yol:['(.04+.10*sil)',20],dog:['(.04+.10*sil)',20],xol:['(.03+.09*sil)',18],tosb:['(.05+.22*sil)',26],qur:['(.12+.45*sil)',36],tan:['(.05+.26*sil)',26],ilon:['(.06+.34*sil)',34],pat:['(.05+.16*sil)',20],teri:['(.03+.08*sil)',14],sil:['(.10+.50*sil)',40],kos:['(.08+.34*sil)',30]},RIM={jun:1.2,yol:1.2,dog:1.2,xol:1.2,tosb:.9,qur:1.1,tan:.9,ilon:.9,pat:1.1,teri:.8,sil:1.2,kos:1};
+const YL={jun:['(.03+.08*sil)',18],yol:['(.04+.10*sil)',20],dog:['(.04+.10*sil)',20],xol:['(.03+.09*sil)',18],tosb:['(.05+.22*sil)',26],qur:['(.12+.45*sil)',36],tan:['(.05+.26*sil)',26],ilon:['(.06+.34*sil)',34],pat:['(.05+.16*sil)',20],teri:['(.03+.08*sil)',14],sil:['(.10+.50*sil)',40],kos:['(.08+.34*sil)',30],dev:['(.03+.30*sil)',26]},RIM={jun:1.2,yol:1.2,dog:1.2,xol:1.2,tosb:.9,qur:1.1,tan:.9,ilon:.9,pat:1.1,teri:.8,sil:1.2,kos:1,dev:1.25};
 const TUG=`{outgoingLight+=vC.rgb*emV*1.6;vec3 vv=normalize(vViewPosition);float fr=1.-max(dot(vv,normal),0.);outgoingLight=mix(outgoingLight,vec3(1.9,1.7,1.5),clamp(dZar,0.,1.)*(.32+.55*fr));
  if(dYon>.01){float n=on(vB*3.2+vec3(0.,-uT*3.,0.)),m=on(vB*7.+vec3(0.,-uT*5.,3.));float k=smoothstep(1.05-dYon*.75,1.35-dYon*.75,n*.7+m*.5);outgoingLight=mix(outgoingLight,outgoingLight*.35,dYon*.4)+vec3(2.6,.75,.10)*k*1.5+vec3(1.4,.30,.03)*dYon*fr*.9;}
  if(dMuz>.01)outgoingLight=mix(outgoingLight,vec3(.55,.85,1.25)*(.45+.7*fr+.35*on(vB*6.)),dMuz*.75);

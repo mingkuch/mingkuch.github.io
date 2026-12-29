@@ -75,10 +75,10 @@ void main(){float d=length(q);if(d>1.)discard;float K=k*f,a=atan(q.y,q.x)+t*(.25
  vec2 g=p*2.6,gi=floor(g);float e=h(gi);vec2 o=vec2(h(gi+7.),h(gi+13.))*.5+.25;float m=length(fract(g)-o);if(e>.45){vec3 b=e>.86?vec3(.36,.62,.16):e>.68?vec3(1.,.46,.08):e>.58?vec3(.55,.22,.13):vec3(1.,.74,.30);float R=e>.58?.17:.12;r=mix(r,b*(e>.58?1.:1.1),smoothstep(R,R*.72,m)*step(d,.93)*.92);}
  float b=0.;for(int i=0;i<6;i++){float s=float(i)*2.4,u=fract(t*(.35+.12*float(i)+K*.8)+h(vec2(s)));vec2 z=vec2(cos(s*1.7+floor(t*.35+h(vec2(s)))),sin(s*2.3))*.66;float l=length(q-z);b+=(smoothstep(.022,.0,abs(l-.11*u))*.6+smoothstep(.10*u,.0,l)*.12)*(1.-u);}
  r+=b*vec3(1.,.86,.6)*(.5+K*.5);r*=mix(1.,.30,smoothstep(.86,1.,d));r*=mix(1.,.62,uNight);gl_FragColor=vec4(r,1.);}`});
-export let TM={},CHM=null;
+export let TM={},CHM=null,MT=null;
 export function qoy(tx){const RL=(k,n,a,g,q)=>{const e=tx['r_'+k];return e?mat({map:tx[k],vertexColors:true,normalMap:e,normalScale:new T.Vector2(n,n)},{soft:1,rel:[a,g,q]}):mat({map:tx[k],vertexColors:true},{soft:1})};
  const M={tosh:RL('toshdevor',.75,.5,.05,26),yogoch:RL('yogoch',1.6,.6,.05,30),rang:mat({vertexColors:true},{soft:1,rim:.25}),mato:mat({vertexColors:true,side:T.DoubleSide},{soft:1,wind:'mato'}),chiroq:mat({vertexColors:true},{soft:1,glow:['.28','1.55*vec3(1.35,.78,.42)']}),olov:mat({vertexColors:true},{key:'olov',vb:'{float h=max(uv.y,0.);transformed.xz+=vec2(sin(uT*6.3+position.y*4.5+position.x*3.),cos(uT*5.1+position.y*3.7))*.075*h*h;transformed.y+=.07*h*sin(uT*8.7+position.x*9.);}',fe:'outgoingLight=diffuseColor.rgb*(1.15+.12*sin(uT*9.+vWP.y*6.));'})};
- const LL=[0,1,2].map(l=>{const b=model(l);return Object.keys(b).filter(k=>b[k].I.length).map(k=>{const g=geom(b[k]);if(l===0){if(k!=='tosh')g.userData.yum=1;else{const q=tana(),I=q.index;g.userData.qob=q;g.userData.qat=1}}return[g,M[k]]})});
+ MT=M;const LL=[0,1,2].map(l=>{const b=model(l);return Object.keys(b).filter(k=>b[k].I.length).map(k=>{const g=geom(b[k]);if(l===0){if(k!=='tosh')g.userData.yum=1;else{const q=tana(),I=q.index;g.userData.qob=q;g.userData.qat=1}}return[g,M[k]]})});
  TM.uch=LL.map(q=>q.reduce((s,[g])=>s+g.index.count/3,0));
  const t=new Tarq(LL,[26,72,215],3.2,[1,1,0]);t.qz=1;const f=new Tarq([[[geom(alanga().olov),M.olov]]],[95],1.2,[0]);f.qz=1;
  const sg=new T.CircleGeometry(.53,30);sg.rotateX(-Math.PI/2);sg.translate(0,.925,QZ0);const s=new Tarq([[[sg,suyuqM]]],[60],1,[0]);s.qz=1;
