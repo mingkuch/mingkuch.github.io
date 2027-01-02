@@ -1,0 +1,5 @@
+const N='chizamiz-1',F=['./','index.html','uslub.css','chiz.js','boyash.js','manifest.json','icon.png','f/shantell.woff2'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chizamiz-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+// avval internet (yangisi darrov chiqsin), boʻlmasa xotiradagi nusxa
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(N);try{const t=new AbortController,s=setTimeout(()=>t.abort(),3500);const r=await fetch(e.request,{signal:t.signal,cache:'no-cache'});clearTimeout(s);if(r.ok)c.put(e.request,r.clone());return r}catch(x){return await c.match(e.request,{ignoreSearch:true})||await c.match('index.html')||Response.error()}})())});

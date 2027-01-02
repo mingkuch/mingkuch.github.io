@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Chizamiz: rasm chizish daftari</title>
+<meta name="description" content="Telefonda barmoq bilan rasm chizing: qalam, mo‘yqalam, neon, bo‘yash kitobi. Bepul, ro‘yxatdan o‘tish kerak emas.">
+<meta name="theme-color" content="#1c6a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chizamiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Chizamiz: rasm chizish daftari">
+<meta property="og:description" content="Barmoq bilan chizing, bo‘yang, saqlang. Bepul.">
+<meta property="og:image" content="https://mingkuch.github.io/chizamiz/og.jpg">
+<link rel="preload" href="f/shantell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="uslub.css">
+</head>
+<body>
+<main id="bosh">
+  <header>
+    <h1 aria-label="Chizamiz"><svg id="yozuv" viewBox="0 0 640 190" aria-hidden="true"></svg></h1>
+    <p>Barmoq bilan chizing, bo‘yang, saqlang.</p>
+  </header>
+  <section aria-labelledby="h1y">
+    <h2 id="h1y">Yangi varaq</h2>
+    <div class="varaqlar" id="yangi"></div>
+  </section>
+  <section aria-labelledby="h2b">
+    <h2 id="h2b">Bo‘yash kitobi</h2>
+    <div class="kitob" id="kitob"></div>
+  </section>
+  <section aria-labelledby="h3r">
+    <h2 id="h3r">Rasmlarim</h2>
+    <div class="devor" id="devor"></div>
+  </section>
+  <footer>Rasmlar faqat shu telefonda saqlanadi, hech kimga yuborilmaydi.</footer>
+</main>
+
+<div id="ustaxona" hidden>
+  <div id="stol" aria-label="Rasm chizish joyi">
+    <div id="varaq"><svg id="chiziqcha" aria-hidden="true"></svg></div>
+  </div>
+  <div id="tepa">
+    <button id="t_uy" class="tg" aria-label="Rasmlarimga qaytish"></button>
+    <span class="guruh"><button id="t_ort" class="tg" aria-label="Ortga qaytarish"></button><button id="t_old" class="tg" aria-label="Qaytadan qilish"></button></span>
+    <span class="bosh"></span>
+    <span class="guruh"><button id="t_qosh" class="tg" aria-label="Qo‘shish: stiker, matn, rasm, ko‘zgu"></button><button id="t_qat" class="tg" aria-label="Qatlamlar"></button></span>
+    <button id="t_tay" class="asosiy">Saqlash</button>
+  </div>
+  <div id="yon">
+    <div class="sur" id="s_kat" role="slider" tabindex="0" aria-label="Kattaligi" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div class="sur och" id="s_och" role="slider" tabindex="0" aria-label="Quyuqligi" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  </div>
+  <div id="koz" hidden></div>
+  <div id="past">
+    <div id="ranglar"><button id="r_hozir" aria-label="Rang tanlash"><i></i></button><div id="palitra"></div></div>
+    <div id="asboblar"></div>
+  </div>
+  <div id="joylash" hidden><button class="tg" data-j="x" aria-label="Bekor qilish"></button><span>Suring, ikki barmoq bilan kattalashtiring</span><button class="tg" data-j="a" aria-label="Aks ettirish"></button><button class="asosiy" data-j="ok">Qo‘yish</button></div>
+</div>
+<div id="parda" hidden><div id="oyna" role="dialog" aria-modal="true"></div></div>
+<div id="xabar" role="status" aria-live="polite"></div>
+<input type="file" id="fayl" accept="image/*" hidden>
+<script src="boyash.js"></script>
+<script src="chiz.js"></script>
+</body>
+</html>
