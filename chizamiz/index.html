@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Chizamiz: rasm chizish daftari</title>
-<meta name="description" content="Telefonda barmoq bilan rasm chizing: qalam, mo‘yqalam, neon, bo‘yash kitobi. Bepul, ro‘yxatdan o‘tish kerak emas.">
+<title>Chizamiz: bo‘yash kitobi</title>
+<meta name="description" content="O‘z rasmingizni bo‘yash varag‘iga aylantiring va barmoq bilan bo‘yang. Mingga yaqin rang, bo‘yoq chiziqdan chiqmaydi. Bepul.">
 <meta name="theme-color" content="#1c6a55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="Chizamiz: rasm chizish daftari">
-<meta property="og:description" content="Barmoq bilan chizing, bo‘yang, saqlang. Bepul.">
+<meta property="og:title" content="Chizamiz: bo‘yash kitobi">
+<meta property="og:description" content="O‘z rasmingizni bo‘yash varag‘iga aylantiring. Bo‘yoq chiziqdan chiqmaydi. Bepul.">
 <meta property="og:image" content="https://mingkuch.github.io/chizamiz/og.jpg">
 <link rel="preload" href="f/shantell.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="uslub.css">
@@ -23,15 +23,11 @@
 <main id="bosh">
   <header>
     <h1 aria-label="Chizamiz"><svg id="yozuv" viewBox="0 0 640 190" aria-hidden="true"></svg></h1>
-    <p>Barmoq bilan chizing, bo‘yang, saqlang.</p>
+    <p>Yoqtirgan rasmingizni qo‘shing va bo‘yang.</p>
   </header>
-  <section aria-labelledby="h1y">
-    <h2 id="h1y">Yangi varaq</h2>
-    <div class="varaqlar" id="yangi"></div>
-  </section>
   <section aria-labelledby="h2b">
     <h2 id="h2b">Bo‘yash kitobi</h2>
-    <div class="kitob" id="kitob"></div>
+    <div class="devor" id="kitob"></div>
   </section>
   <section aria-labelledby="h3r">
     <h2 id="h3r">Rasmlarim</h2>
@@ -48,7 +44,7 @@
     <button id="t_uy" class="tg" aria-label="Rasmlarimga qaytish"></button>
     <span class="guruh"><button id="t_ort" class="tg" aria-label="Ortga qaytarish"></button><button id="t_old" class="tg" aria-label="Qaytadan qilish"></button></span>
     <span class="bosh"></span>
-    <span class="guruh"><button id="t_qosh" class="tg" aria-label="Qo‘shish: stiker, matn, rasm, ko‘zgu"></button><button id="t_qat" class="tg" aria-label="Qatlamlar"></button></span>
+    <span class="guruh"><button id="t_qosh" class="tg" aria-label="Qo‘shish: stiker, matn, rasm, ko‘zgu"></button><button id="t_nam" class="tg" aria-label="Namunani ko‘rsatish"></button><button id="t_qat" class="tg" aria-label="Qatlamlar"></button></span>
     <button id="t_tay" class="asosiy">Saqlash</button>
   </div>
   <div id="yon">
@@ -56,6 +52,7 @@
     <div class="sur och" id="s_och" role="slider" tabindex="0" aria-label="Quyuqligi" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   </div>
   <div id="koz" hidden></div>
+  <div id="namuna" hidden aria-label="Namuna: rang olish uchun bosing"><canvas></canvas><button id="n_kat" aria-label="Namunani kattalashtirish"></button><button id="n_yop" aria-label="Namunani yopish"></button></div>
   <div id="past">
     <div id="ranglar"><button id="r_hozir" aria-label="Rang tanlash"><i></i></button><div id="palitra"></div></div>
     <div id="asboblar"></div>
@@ -65,7 +62,7 @@
 <div id="parda" hidden><div id="oyna" role="dialog" aria-modal="true"></div></div>
 <div id="xabar" role="status" aria-live="polite"></div>
 <input type="file" id="fayl" accept="image/*" hidden>
-<script src="boyash.js"></script>
+<input type="file" id="fayllar" accept="image/*" multiple hidden>
 <script src="chiz.js"></script>
 </body>
 </html>

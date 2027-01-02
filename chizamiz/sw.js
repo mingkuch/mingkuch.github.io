@@ -1,4 +1,4 @@
-const N='chizamiz-1',F=['./','index.html','uslub.css','chiz.js','boyash.js','manifest.json','icon.png','f/shantell.woff2'];
+const N='chizamiz-2',F=['./','index.html','uslub.css','chiz.js','ajrat.js','manifest.json','icon.png','f/shantell.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chizamiz-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // avval internet (yangisi darrov chiqsin), boʻlmasa xotiradagi nusxa
